@@ -186,7 +186,7 @@ textarea{min-height:74px;resize:vertical}input[type=color]{height:40px;padding:4
 #pop{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#29292e;border-radius:10px;color:white;font-weight:650;padding:12px 22px;z-index:9;pointer-events:none}
 #mobile{display:none}.preview aside,.preview nav,.preview header>*:not(#eye),.preview #end{display:none}.preview header{justify-content:center}.preview #paper section{outline:none}
 @media(max-width:1030px){#saved,.logo span,nav .tools span.optional{display:none}aside{width:222px}nav{padding:10px}#scroll{padding-inline:3%}}
-@media(max-width:850px){#mobile{display:flex}aside{display:none;position:absolute;top:66px;bottom:0;z-index:5;width:258px;box-shadow:6px 6px 15px #1232}aside.open{display:flex}header{padding:0 8px;gap:4px}header .logo,header .sep,header button:not(#project) span,nav .tools:first-child button:not(:first-child) span{display:none}.preview #eye span{display:block}button{padding:9px}.tiles{grid-template-columns:repeat(2,1fr)}.item{flex-wrap:wrap}.item .field{flex-basis:100%;margin-bottom:0}.tools button{padding:7px}#zoomTools{display:none}}
+@media(max-width:850px){#mobile{display:flex}aside{display:none;position:absolute;top:66px;bottom:0;z-index:5;width:258px;box-shadow:6px 6px 15px #1232}aside.open{display:flex}header{padding:0 8px;gap:4px}header .logo,header .sep,header button:not(#project):not(#holst) span,nav .tools:first-child button:not(:first-child) span{display:none}.preview #eye span{display:block}button{padding:9px}.tiles{grid-template-columns:repeat(2,1fr)}.item{flex-wrap:wrap}.item .field{flex-basis:100%;margin-bottom:0}.tools button{padding:7px}#zoomTools{display:none}}
 @media(max-width:540px){#history{display:none}.tools button{padding:6px}nav .sep{margin:0 2px}.tiles{grid-template-columns:1fr}#scroll{padding-inline:8px}dialog{padding:14px}}
 .brandLogo{width:100px;height:auto;display:block}
 #start{display:none}
@@ -254,17 +254,152 @@ body.dragSize,body.dragSize *{user-select:none!important;cursor:ew-resize!import
 #dimensions .sep{height:20px}
 #dimensions button{padding:6px}
 #dimensions .dimLabel{margin:0 4px}
-@media(max-width:850px){#dimensions .caption,#dimensions .sep{display:none}#bar button:not(.primary) span{display:none}#dimensions{max-width:100%}#dimensions input{width:24vw}}
+@media(max-width:850px){#dimensions:has(input) .caption,#dimensions .sep{display:none}#bar button:not(.primary) span{display:none}#dimensions{max-width:100%}#dimensions input{width:24vw}}
 @media(max-width:420px){#dimensions{gap:1px}#bar button{padding:5px}#bar .sep{margin:0 2px}#bar .ic{width:16px}}
 @media(max-width:850px){header #holst span{display:inline}header #holst .ic{display:none}header #holst{min-width:55px}#bar button{flex:none}}
 #paper.land .b53 .resizeEdge.right{left:calc(var(--topicWidth) - 12px);right:auto;top:calc(50% + 2cqw)}
 #paper.land .chosen .topicCard{outline:2px solid #5289da}
 #paper.land .b53.chosen{outline:0}
 #paper.land .b53 .topicCard:focus{outline-offset:0}
+#tabrow{background:var(--surface);display:flex;align-items:center;gap:4px;padding:7px 14px;border-bottom:1px solid var(--line);min-height:51px;flex-shrink:0}
+#tabs{display:flex;flex:0 1 auto;min-width:0;gap:4px;position:relative;overflow:auto;scrollbar-width:thin}
+#tabrow button{padding:8px 10px;color:var(--muted);font-size:12px}
+#tabrow .picked{color:inherit;background:var(--soft)}
+#tabrow .pageTab{max-width:205px;flex:none}
+.pageTab span{overflow:hidden;text-overflow:ellipsis}
+#tabrow .modes{margin-left:auto;border-left:1px solid var(--line);padding-left:12px;gap:3px}
+#pasteBlock{margin:6px 4px 0}
+#paper.free section.chosen{margin:0;z-index:2}
+#paper.free section:not(.b53){cursor:grab;touch-action:pan-y}
+#paper.free section .grip{cursor:grab;touch-action:none;position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#4278c8;color:white;border:2px solid white;padding:3px 11px;box-shadow:0 2px 6px #0002}
+.grip .ic{transform:rotate(90deg)}
+#paper.moving *{user-select:none;cursor:grabbing!important}
+#scroll:has(.moving) #bar{visibility:hidden!important}
+#paper.free.snap.moving{background-image:radial-gradient(#94a7ba 1px,transparent 1px);background-size:10px 10px}
+#paper.moving .chosen{opacity:.9;box-shadow:0 6px 20px #0002}
+.preview #tabrow,.preview #paper.free section .grip{display:none}
+.preview #paper.free section:not(.b53){cursor:default}
+#bar{max-width:calc(100% - 14px)}
+nav{padding:9px 14px}
+#scroll{padding-top:12px}
+#scroll:has(.free){scroll-padding-top:25px}
+#scroll .free .chosen [contenteditable]{cursor:text}
+.catalogNav{display:flex;overflow:auto;gap:6px;padding:4px 0;scrollbar-width:thin}
+.catalogNav button{font-size:12px;padding:8px}
+@keyframes rise{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+button,summary{transition:background-color .17s,color .17s,box-shadow .17s,opacity .17s}
+button:active:not(.grip,.resizeEdge){scale:.98}
+dialog[open],#pop:not([hidden]),.tiles,#bar .primary{animation:rise .19s ease-out}
+.tiles button{transition:background-color .16s,translate .16s}
+.tiles button:hover{translate:0 -2px}
+#paper section{transition:outline-color .18s,box-shadow .2s}
+#tabs{scroll-behavior:smooth}
+}
+@media(max-width:850px){#tabrow{padding:6px;gap:0}#tabrow button{padding:7px}#tabrow .pageTab{max-width:120px}#tabrow .modes{padding-left:4px}#tabrow .modes .ic{display:none}#tabrow #snap .ic{display:block}#tabrow .pageTab .ic{display:none}}
+.tabUnit{display:flex;align-items:center;flex:none;border-radius:9px}
+#tabs .tabUnit .pageTab{padding-right:4px;max-width:178px}
+#tabs .closeTab{padding:4px;margin:0 4px 0 1px}
+#tabs .closeTab:hover{background:#85859340}
+.closeTab .ic{width:14px;height:14px}
+#tabs .picked .pageTab{color:inherit}
+#tabs .tabUnit:hover{background:var(--soft)}
+#quickAssets{display:flex;gap:6px;margin:7px 4px 0}
+#quickAssets button{flex:1;padding-inline:5px}
+#quickAssets .favorite{flex:0 0 42px}
+.marked .ic{fill:#e2aa36;stroke:#e2aa36}
+.tileWrap{position:relative;min-width:0}
+.tileWrap>button:first-child{width:100%;height:100%}
+.tiles .tileWrap .favorite{position:absolute;top:6px;right:6px;padding:6px;background:var(--surface);border-radius:8px}
+.assetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}
+.assetGrid button{flex-direction:column;border:1px solid var(--line);white-space:normal;font-size:12px;padding:9px 3px}
+.assetGrid svg{width:42px;height:42px;background:#fff;padding:6px;border-radius:8px}
+.assetGrid button:hover{border-color:#729be9}
+#paper.free section:not(.b53),#paper.free section:not(.b53) [contenteditable],#paper.free img{cursor:grab;touch-action:none}
+#paper.free section:not(.b53) [contenteditable]:focus{cursor:text;user-select:text;touch-action:auto}
+#paper .corner,#paper .turnHandle{width:15px;height:15px;position:absolute;z-index:5;padding:0;background:#fff;border:2px solid #477ecb;border-radius:4px;touch-action:none;transform:translate(-50%,-50%);box-shadow:0 1px 5px #0002}
+#paper .corner:hover{background:#9dc2ff}
+#paper .turnHandle{width:27px;height:27px;top:-23px;left:100%;border-radius:50%;color:#3565b1;cursor:grab}
+#paper .turnHandle .ic{width:15px}
+#paper .corner:active,#paper .turnHandle:active{scale:1}
+#paper .chosen.b101{outline-offset:0}
+#paper .angleRead{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:#262629;color:white;font:600 12px Manrope;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:10}
+.exportList{max-height:34vh;overflow:auto;margin:14px 0}
+.exportList label{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid var(--line);cursor:pointer;overflow-wrap:anywhere}
+.exportList input{width:18px;height:18px;flex:none;accent-color:#5786ca}
+.exportList small{margin-left:auto;color:var(--muted);white-space:nowrap}
+.dropPics{margin:18px 0 8px;border:2px dashed var(--line);padding:30px 12px;border-radius:16px;text-align:center;cursor:pointer}
+.dropPics:hover,.dropPics.over{background:var(--soft);border-color:#749dd9}
+.dropPics>.ic{width:38px;height:38px}
+.dropPics button{margin:15px auto 0}
+#imgEdit{touch-action:none;cursor:move;border-radius:6px}
+.photoControls{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:center}
+.photoControls>div{min-width:0}
+#bar{overflow-y:hidden}
+@media(max-width:850px){#tabs .tabUnit .pageTab{max-width:95px}.photoControls{grid-template-columns:1fr;gap:6px}#paper .corner{width:19px;height:19px}}
+dialog.blockCatalog{width:min(1000px,96vw);height:min(740px,90dvh);max-height:92dvh;padding:0;overflow:hidden;background:var(--surface);--card:#f5f6f8;--selected:#e8ebf0;--tileBorder:#dde1e7}
+.dark dialog.blockCatalog{--card:#28282d;--selected:#393940;--tileBorder:#3b3b40}
+dialog.blockCatalog[open]{display:flex;flex-direction:column}
+.blockCatalog .heading{padding:18px 22px;gap:12px;border-bottom:1px solid var(--line);margin:0;flex:none}
+.blockCatalog .heading b{margin-right:auto;white-space:nowrap}
+.blockCatalog .heading button{margin:0}
+.findBlock{display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid var(--tileBorder);border-radius:10px;background:var(--card);width:min(38vw,365px);color:var(--muted)}
+.findBlock:focus-within{border-color:#829fc9}
+.findBlock input{border:0;padding:10px 0;background:transparent!important;outline:none;color:inherit;font-size:13px;font-weight:600}
+.findBlock input::placeholder{color:inherit;opacity:.82}
+.catalogBody{display:grid;grid-template-columns:235px minmax(0,1fr);flex:1;min-height:0}
+.blockFilters,.blockResults{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.blockFilters{border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:3px}
+.blockFilters select{display:none}
+.blockFilters .rule{margin:8px 6px;flex-shrink:0}
+.blockFilters button{width:100%;justify-content:flex-start;padding:11px 10px;gap:10px;font-weight:600;font-size:13px;letter-spacing:-.15px}
+.blockFilters .ic{width:17px;height:17px;color:var(--muted)}
+.blockFilters .amount,.groupTitle small{color:var(--muted);font:600 11px Manrope,sans-serif;font-variant-numeric:tabular-nums;margin-left:auto}
+.blockFilters .current{background:var(--selected);font-weight:800}
+.blockFilters .current .ic{color:inherit}
+.blockFilters .artLink{margin-top:auto;border:1px solid var(--line)}
+.blockResults{padding:18px 22px 26px;background:#88889008;scrollbar-gutter:stable}
+.groupTitle{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font-size:16px;letter-spacing:-.3px}
+.groupTitle:first-child{margin-top:0}
+.groupTitle small{margin:0;background:var(--selected);border-radius:6px;padding:2px 7px}
+.blockResults .tiles{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.blockResults .tileWrap>button:first-child{padding:7px 7px 12px;border-radius:13px;overflow:hidden;gap:10px;border-color:var(--tileBorder);background:var(--card);justify-content:flex-start;font-size:13px}
+.blockResults .tileWrap>button:first-child:hover{border-color:#879cc3;box-shadow:0 4px 12px #0001}
+.blockResults .thumb{height:108px;border-radius:8px;flex:none}
+.blockResults .thumb .site{position:absolute;width:780px;top:50%;left:50%;transform-origin:center;transform:translate(-50%,-50%) scale(.21)}
+.blockResults .tileWrap .favorite{background:#fffffff5;color:#59606d;top:11px;right:11px;border-color:#dbe0e6;border-radius:50%;padding:5px}
+.blockResults .favorite .ic{width:15px;height:15px}
+.blockResults .favorite:hover,.blockResults .marked{color:#bc7e14;border-color:#deb35a}
+.emptyLibrary,.blockResults .note{padding:44px 12px;text-align:center;color:var(--muted)}
+#dimensions .assetNumber{width:68px;padding:5px 3px 5px 7px;font-size:13px;cursor:text}
+#dimensions .pixelUnit{font-size:12px;color:var(--muted)}
+#dimensions #sizePresets{padding:5px;width:76px;font-size:12px;cursor:pointer}
+#paper .b101.chosen{min-height:0}
+#paper .b101.tiny .resizeEdge.left{left:-24px}
+#paper .b101.tiny .resizeEdge.right{right:-24px}
+#paper.free .b101.tiny .resizeEdge{display:none}
+#paper .b101.tiny .turnHandle{top:-34px;left:50%}
+#paper .b101.tiny .corner.west{margin-left:-9px}#paper .b101.tiny .corner.east{margin-left:9px}
+#paper .b101.tiny .corner.north{margin-top:-9px}#paper .b101.tiny .corner.south{margin-top:9px}
+#paper .b101.tiny:before{content:"";position:absolute;inset:-6px}
+@media(max-width:930px){.blockResults .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){
+ .catalogBody{display:flex;flex-direction:column}.blockFilters{border:0;flex:none;padding:10px 14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+ .blockFilters select{display:block;font-size:13px;padding:9px}
+ .blockFilters .rule,.blockFilters button:not(.artLink){display:none}
+ .blockFilters .artLink{margin:0;font-size:12px;padding:9px}
+ .blockCatalog .heading{flex-wrap:wrap;padding:12px 14px;gap:6px;font-size:16px}
+ .findBlock{order:5;width:100%}.blockResults{padding:10px 14px 22px;scrollbar-gutter:auto}
+ .blockResults .tiles{gap:8px}.blockResults .thumb{height:86px}
+ .blockResults .tileWrap>button:first-child{font-size:12px}
+ #dimensions:has(.assetNumber) .dimLabel,#dimensions:has(.assetNumber) #fullWidth{display:none}
+ #dimensions:has(.assetNumber) #blockRange{width:18vw}
+ #dimensions:has(.assetNumber){gap:2px;padding:4px}
+}
 </style></head>
 <body class="starting dark"><header><button id="mobile" title="Структура"></button><div class="logo line"><div class="mark"></div><span>Адель</span></div><div class="sep"></div><button id="project"></button><div id="saved" class="line"></div><div class="spacer"></div><button id="theme"></button><div id="history" class="line"></div><div class="sep"></div></header>
 <div id="start"><div><h1>Новая доска</h1><p>Выберите формат для занятия</p><div id="choices"></div><button id="resume" class="outline" hidden></button></div></div><main><aside><button id="add" class="primary"></button><button class="outline" id="insertPic"></button><h4 class="line">Структура доски <span class="spacer"></span><span id="count"></span></h4><div id="layers"></div><footer></footer></aside>
-<div id="desk"><nav><div class="tools" id="dimensions"></div><div class="tools" id="zoomTools"></div></nav><div id="scroll"><div class="tools" id="bar"></div><div class="site board" id="paper"></div><button id="end" class="outline"></button></div></div></main>
+<div id="desk"><div id="tabrow"><div id="tabs"></div></div><nav><div class="tools" id="dimensions"></div><div class="tools" id="zoomTools"></div></nav><div id="scroll"><div class="tools" id="bar"></div><div class="site board" id="paper"></div><button id="end" class="outline"></button></div></div></main>
 <dialog></dialog><div id="pop" hidden></div>
 <script>
 "use strict";
@@ -1149,6 +1284,43 @@ const siteCSS=`.site .eduCover{display:grid;gap:1.55em}
  .site.board .b57 p{padding:1em}
 }
 @container (max-width:540px){.site.board:not(.land) section:not(.b53){width:max( min(100%,300px),var(--blockW))}}
+.site.board.free{display:block;position:relative;padding:0!important;min-height:0!important;max-width:none!important;margin-inline:auto}
+.site.board.free section:not(.b53){position:absolute!important;left:var(--px);top:var(--py);width:var(--pw)!important;margin:0!important;padding:clamp(7px,calc(var(--pad)*.02cqw),32px) 1%;min-width:0}
+.site.board.free.land .ribbon{margin:0}
+.site.board.free.land .topicCard{margin-left:2%}
+.site.board.free .base{position:absolute;bottom:0;left:0;right:0}
+.site .memo,.site .say,.site .ask,.site .learnItem{border-radius:var(--round);padding:1em 1.25em;background:var(--tint);white-space:pre-wrap;text-align:left}
+.site .memo{background:#ffedab;border-top:6px solid #e8ba47;color:#443811}
+.site .say{background:#f4f6fa;border-left:5px solid var(--accent)}
+.site .say b{font:700 3em/.7 Georgia;display:block}
+.site .say p{margin:0 0 .65em;font-size:1.15em}
+.site .ask{border:2px dashed var(--accent);text-align:center;background:transparent}
+.site .learning{display:grid;gap:.65em;margin-top:1em}
+.site .learnItem strong{display:block}
+.site :is(.b88,.b89,.b94,.b95,.b97,.b99) .learnItem{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.site :is(.b89,.b99) .learnItem{justify-content:flex-start}
+.site :is(.b89,.b99) .learnItem strong{background:var(--accent);color:var(--ink);border-radius:.5em;min-width:2.5em;padding:.6em;text-align:center}
+.site :is(.b90,.b93,.b96,.b100) .learning{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(10em,48%)),1fr))}
+.site .b90 .learnItem strong{border-bottom:1px solid var(--accent);padding-bottom:.6em;margin-bottom:.6em}
+.site .b91 .learnItem{width:var(--level);margin:auto;text-align:center}
+.site .b91 .learnItem:first-child,.site .b93 .learnItem:nth-child(even){color:var(--ink);background:var(--accent)}
+.site .b92 .learnItem{text-align:center}
+.site .b92 .learnItem+.learnItem{margin-top:1em;border-top:4px solid var(--accent)}
+.site .b98 .learning{display:flex;flex-wrap:wrap;justify-content:center}
+.site .b98 .learnItem{padding:.5em 1em;border:1px solid var(--accent)}
+.site .b96 .learnItem,.site .b100 .learnItem{border-left:4px solid var(--accent);background:#f2f6f5}
+.site .b97 .learnItem:last-child{background:var(--accent);color:var(--ink)}
+@container unit (max-width:18em){.site .learning .learnItem{flex-wrap:wrap;gap:.4em}}
+
+.site .symbolPic{display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+.site.board .b101,.site.board.free .b101,.site.board.land .b101{padding:0!important;background:transparent!important}
+.site.board.free section:not(.b53){transform:rotate(var(--angle,0deg));transform-origin:center}
+.site.board.free .b62{background:transparent!important;padding:0!important}
+.site.board.free .b62 img{margin:0 auto}
+
+.site.board:not(.free) section.b101{width:min(100%,var(--artSize))!important;max-width:100%;margin-inline:auto;min-height:0;justify-self:center}
+.site.board.land:not(.free) section.b101{grid-column:span var(--artSpan)}
+.site.board section.b101 .symbolPic{width:100%;height:auto;aspect-ratio:1}
 `;document.head.appendChild(document.createElement("style")).textContent=siteCSS;const P=Array(46),_e={};
 const lessonTypes=[];
 function lessonType(name,title,body,items,settings={},labels=["Название","Описание"]){
@@ -1195,14 +1367,130 @@ lessonType("Словарь","Словарь урока","","Термин|Опр�
 lessonType("Рефлексия","Итоги урока","","Я узнал…|;Мне было трудно…|;Я хочу узнать…|");
 lessonType("Рабочее поле","Черновик","","|Ваши записи");
 lessonType("Число и факт","Факт дня","","8|бит в одном байте");
+const newTypes=[
+ ["Стикер","Идея","Запишите главную мысль",null,"pencil"],
+ ["Цитата","Автор","Добавьте цитату или высказывание",null,"quote"],
+ ["Опорный вопрос","Почему это важно?","Сформулируйте гипотезу",null,"circle-question-mark"],
+ ["Верно или неверно","Проверьте утверждения","","Утверждение 1|Верно / Неверно;Утверждение 2|Верно / Неверно","list-checks"],
+ ["Мини-тест","Выберите ответ","Текст вопроса","А|Первый вариант;Б|Второй вариант;В|Третий вариант","list"],
+ ["Карточки для запоминания","Повторение","","Термин|Объяснение;Вопрос|Ответ","grid-2x2"],
+ ["Пирамида","Уровни","","Верхний|Результат;Средний|Способ решения;Основание|Исходные данные","layers"],
+ ["Причина и следствие","Как связаны события?","","Причина|Описание события;Следствие|Что изменилось?","route"],
+ ["До и после","Что изменилось?","","До|Начальное состояние;После|Результат","columns-2"],
+ ["Критерии оценки","Оцените работу","","Полнота ответа|3 балла;Обоснование|2 балла;Оформление|1 балл","badge-check"],
+ ["План занятия","План занятия","","5 мин|Разминка;15 мин|Новая тема;20 мин|Практика;5 мин|Итоги","clock"],
+ ["Эксперимент","Лабораторная работа","","Гипотеза|Что проверяем?;Опыт|Как проверяем?;Результат|Что наблюдаем?;Вывод|Что удалось выяснить?","compass"],
+ ["Разбор задачи","Пример решения","","Дано|Запишите известные величины;Найти|Что требуется определить?;Решение|Ход вычислений;Ответ|Итог","book-open"],
+ ["Банк слов","Составьте предложение","","Понятие 1|;Понятие 2|;Понятие 3|;Понятие 4|","tag"],
+ ["Выходной билет","В конце урока","","3|Факта, которые я запомнил;2|Идеи для практики;1|Вопрос, который остался","flag"],
+ ["Источники","Для самостоятельного изучения","","Учебник|Глава и страницы;Статья|Название и автор","book-open"]
+];
+newTypes.forEach(([name,title,body,items],i)=>lessonType(name,title,body,items,{pad:i<3?10:28,cols:2}));
+function lessonExtra(b,row,u,B){
+ if(b.t===85)return '<div class="memo">'+B+u("body")+'</div>';
+ if(b.t===86)return '<div class="say"><b>“</b>'+u("body")+u("title","strong")+'</div>';
+ if(b.t===87)return '<div class="ask">'+B+u("body")+'</div>';
+ const r=b.rows;
+ return B+u("body")+'<div class="learning">'+r.map((v,i)=>'<div class="learnItem" style="--level:'+Math.round(60+40*(i+1)/r.length)+'%">'+row(i,0,"strong")+(b.t===98?"":row(i,1))+'</div>').join("")+'</div>';
+}
 function extraContent(t,r,row){
  return '<div class="taskExtra">'+r.map((v,i)=>'<div class="'+([72,73].includes(t)?"response":"")+'">'+(t===78?"<b>□</b>":"")+'<div>'+row(i,0,"strong")+([78,82].includes(t)?"":row(i,1))+'</div></div>').join("")+'</div>';
 }
 
 Object.assign(P[53][2],{title:"",topic:"",subtitle:"",body:"",tag:"Теория + практика",size:5.3,pad:28});
 Object.assign(P[62][2],{title:"",body:"",source:""});
-const L=t=>({t,bg:"#ffffff",radius:16,cols:2,zoom:100,blockWidth:84,span:t===53?2:[46,47,54,64,66,69].includes(t)?6:[48,49,50,51,52,58,61,62,65,68,75,77,81].includes(t)?3:2,space:0,...P[t][2],...(_e[t]?{rows:_e[t][2].split(";").map(s=>s.split("|"))}:{})});
-function renderBlock(b,edit=false){
+glyphs.star=[["path",{d:"M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3L7 14.4l-5-5 7-1z"}]];
+const figures={
+ "Круг":'<circle cx="50" cy="50" r="46"/>',
+ "Квадрат":'<rect x="4" y="4" width="92" height="92" rx="4"/>',
+ "Прямоугольник":'<rect x="3" y="21" width="94" height="58" rx="6"/>',
+ "Треугольник":'<path d="M50 4L97 94H3Z"/>',
+ "Ромб":'<path d="M50 2L98 50L50 98L2 50Z"/>',
+ "Звезда":'<path d="M50 3L64 34L98 38L73 61L79 95L50 78L21 95L27 61L2 38L36 34Z"/>',
+ "Стрелка":'<path d="M3 39H59V14L98 50L59 86V61H3Z"/>',
+ "Двойная стрелка":'<path d="M2 50L32 20V40H68V20L98 50L68 80V60H32V80Z"/>',
+ "Шестиугольник":'<path d="M26 8H74L98 50L74 92H26L2 50Z"/>',
+ "Параллелограмм":'<path d="M24 18H98L76 82H2Z"/>',
+ "Трапеция":'<path d="M24 18H76L98 82H2Z"/>',
+ "Овал":'<ellipse cx="50" cy="50" rx="47" ry="31"/>',
+ "Кольцо":'<path fill-rule="evenodd" d="M50 3a47 47 0 1 1 0 94 47 47 0 1 1 0-94M50 22a28 28 0 1 0 0 56 28 28 0 1 0 0-56"/>',
+ "Облако речи":'<path d="M16 8H84Q97 8 97 21V61Q97 74 84 74H48L18 95L23 74H16Q3 74 3 61V21Q3 8 16 8Z"/>',
+ "Линия":'<rect x="2" y="48" width="96" height="4" rx="2"/>',
+ "Пятиугольник":'<path d="M50 3L98 38L80 94H20L2 38Z"/>'
+};
+const symbols=Object.fromEntries(`book-open Книга|pencil Карандаш|backpack Рюкзак|badge-check Проверено|flag Флаг|clock Время|calendar-days Календарь|list-checks Задачи|circle-question-mark Вопрос|info Информация|star Звезда|sparkles Искры|check Галочка|x Крестик|plus Плюс|minus Минус|arrow-up Вверх|arrow-down Вниз|arrow-right Вправо|arrow-left Влево|arrow-up-right Диагональ|route Маршрут|compass Компас|map-pin Метка|mountain Горы|tent-tree Палатка|sun Солнце|moon Луна|cloud-upload Облако|binoculars Бинокль|house Дом|palette Палитра|eye Глаз|image Картина|camera Камера|monitor Компьютер|smartphone Телефон|tablet Планшет|file-code Код|file-braces Данные|settings Настройки|folder-open Папка|link Ссылка|mail Почта|send Отправить|messages-square Диалог|quote Цитата|table-2 Таблица|package Куб|layers Слои|search Поиск|tag Ярлык|newspaper Газета|shield-ellipsis Защита`.split("|").map(pair=>{const [key,label]=pair.split(" ");return [label,key]}));
+lessonType("Фигура или иконка","","",null,{asset:"Круг",artSize:64,outline:false,span:1,blockWidth:23,pad:0,accent:"#3779c4"});
+function symbolSVG(name,color,outline=false){
+ if(Object.hasOwn(symbols,name))return icon(symbols[name]).replace('class="ic"','class="symbolPic" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"');
+ return '<svg class="symbolPic" viewBox="0 0 100 100" fill="'+(outline?"none":color)+'" stroke="'+(outline?color:"none")+'" stroke-linejoin="round" stroke-width="3">'+(Object.hasOwn(figures,name)?figures[name]:figures["Круг"])+'</svg>';
+}
+function library(replace=false){
+ const d=dialog("Фигуры и иконки","wide","grid-2x2");
+ const search=field(d,"Поиск по названию","","search");
+ const opts=el(d,"line"),color=field(opts,"Цвет",replace?current().accent:"#3779c4","color"),type=field(opts,"Фигуры",replace&&current().outline?"line":"solid","select",[["solid","С заливкой"],["line","Только контур"]]);
+ const art=field(opts,"Размер, px",replace?assetSize(current()):64,"number");art.min=4;art.max=m.free?m.canvas:paper.offsetWidth;art.step=1;
+ const list=el(d,"assetList");
+ function draw(){
+ list.replaceChildren();
+ for(const [name,map] of [["Фигуры",figures],["Иконки",symbols]]){
+ const names=Object.keys(map).filter(n=>n.toLowerCase().includes(search.value.toLowerCase().trim()));
+ if(!names.length)continue;
+ el(list,"",name,"h3");const grid=el(list,"assetGrid");
+ for(const n of names){
+ const item=action(grid,null,n,()=>{
+ d.close();$("aside").classList.remove("open");
+ change(()=>{
+ if(!replace){m.blocks.splice(++x,0,L(101))}
+ const px=clamp(Math.round(+art.value||64),4,+art.max);
+ current().artSize=px;if(m.free)current().pw=px;
+ Object.assign(current(),{asset:n,accent:color.value,outline:type.value==="line"});
+ },!replace);
+ });
+ item.insertAdjacentHTML("afterbegin",symbolSVG(n,color.value,type.value==="line"));
+ }}
+ if(!list.children.length)el(list,"note","Ничего не найдено");
+ }
+ search.oninput=type.onchange=color.oninput=draw;draw();
+}
+let favorites=[];
+function favIndex(key){return favorites.findIndex(f=>f.key===key)}
+function star(parent,key,b,updated){
+ const on=favIndex(key)>=0;
+ const button=btn(parent,"star",on?"Убрать из избранного":"В избранное",()=>{
+ const i=favIndex(key);
+ if(i>=0)favorites.splice(i,1);
+ else favorites.unshift({key,block:clone(b)});
+ save();updated();
+ },"favorite"+(on?" marked":""));
+ button.ariaPressed=String(on);
+}
+function saveFavorite(){
+ const b=clone(current()),name=caption(b);
+ const d=dialog("Сохранить блок в избранное","","star");
+ const label=field(d,"Название",name);
+ action(d,"star","Сохранить блок",()=>{
+ favorites.unshift({key:"saved-"+Date.now(),label:label.value.trim()||name,block:b});save();d.close();notice("Блок добавлен в избранное")
+ },"primary");
+}
+function showFavorites(list,query,pos,refresh){
+ const grid=el(list,"tiles");
+ for(const f of favorites){
+ const b=f.block,name=f.label||P[b.t][0];
+ if(!name.toLowerCase().includes(query.trim().toLowerCase()))continue;
+ const wrap=el(grid,"tileWrap");
+ const item=action(wrap,null,name,()=>{
+ const block=clone(b);if(block.t!==101)rememberType(block.t);block.px=block.py=-1;block.pw=0;
+ modal.close();$("aside").classList.remove("open");change(()=>{m.blocks.splice(pos,0,block);x=pos});
+ });
+ const thumb=el(null,"thumb",'<div class="site">'+renderBlock({...b,pad:6,angle:0})+'</div>');thumb.inert=true;item.prepend(thumb);
+ star(wrap,f.key,b,refresh);
+ }
+ if(!grid.children.length)el(list,"note",favorites.length?"Блоки не найдены":"Нажмите звезду на карточке в каталоге или под заполненным блоком.");
+}
+const L=t=>({t,angle:0,px:-1,py:-1,pw:0,bg:"#ffffff",radius:16,cols:2,zoom:100,blockWidth:84,span:t===53?2:[46,47,54,64,66,69].includes(t)?6:[48,49,50,51,52,58,61,62,65,68,75,77,81].includes(t)?3:2,space:0,...P[t][2],...(_e[t]?{rows:_e[t][2].split(";").map(s=>s.split("|"))}:{})});
+function assetSize(b){return m.free&&b.pw?b.pw:b.artSize||64}
+function artSpan(px){return Math.min(12,Math.max(1,Math.ceil((px+10)/71)))}
+function renderBlock(b,edit=false,doc=m){
  const {t,rows:r}=b;
  const f=(key,value,label="Текст",tag="div",cl="")=>!value&&!edit?"":`<${tag} class="${cl}" data-k="${key}"${edit?' contenteditable="plaintext-only" aria-label="'+c(label)+'"':''}>${c(value)}</${tag}>`;
  const u=(k,tag="p",cl="")=>b[k]?f(k,b[k],labels[k],tag,cl):"";
@@ -1211,8 +1499,10 @@ function renderBlock(b,edit=false){
  let html=head;
  if(t===53){
  const title=(k,label,cl="")=>f(k,b[k],label,"div",cl);
- html='<div class="ribbon">'+brandLogo+'</div>'+(m.land?title("title","Тема занятия","topicCard"):title("topic","Тема урока","topic")+u("tag","div","badge")+"<h2>"+title("title","Название")+title("subtitle","урока")+"</h2>"+f("body",b.body,"Краткое описание","p"));
+ html='<div class="ribbon">'+brandLogo+'</div>'+(doc.land?title("title","Тема занятия","topicCard"):title("topic","Тема урока","topic")+u("tag","div","badge")+"<h2>"+title("title","Название")+title("subtitle","урока")+"</h2>"+f("body",b.body,"Краткое описание","p"));
  }
+ else if(t===101)html=symbolSVG(b.asset,b.accent,b.outline);
+ else if(t>=85)html=lessonExtra(b,row,u,B);
  else if(t>=72)html+=extraContent(t,r,row);
  else if(t===55)html='<div class="definition">'+u("title","strong")+u("body","div")+'</div>';
  else if([58,59,60,70].includes(t))html+='<div class="'+({58:"sheet",59:"timeline",60:"steps",70:"steps"})[t]+'">'+r.map((v,i)=>'<div>'+(t===60?'<b>'+ (i+1)+'</b>':'')+'<div>'+row(i,0,"strong")+(t>=60?row(i,1):"")+'</div>'+(t<60?row(i,1):"")+'</div>').join("")+'</div>';
@@ -1229,7 +1519,7 @@ function renderBlock(b,edit=false){
  else if(t===71)html=B+u("formula","h2","eduRoot")+u("body");
  else if(t<55||t===65||t===68)html=diagram(b,B,u,row);
  const ink=parseInt(b.accent.slice(1,3),16)*.3+parseInt(b.accent.slice(3,5),16)*.59+parseInt(b.accent.slice(5),16)*.11>155?"#163328":"white";
- return `<section class="b${t} ${t===68?"b52":""}" style="--topicWidth:${(101.05*b.span/6-1.05)}%;--blockW:${b.blockWidth}%;--tracks:${Math.round(b.span*2)};--span:${b.span};--minh:${b.space}cqw;background:${b.bg};color:${b.fg};--ink2:${b.fg};--ink:${ink};--accent:${b.accent};--tint:color-mix(in srgb,${b.accent} 16%,#f8fff4);--pad:${b.pad};--size:${b.size}cqw;--scale:${b.zoom/100};--horizontalTitle:${b.size*.34/(b.zoom/100)}em;--verticalTitle:${b.size/1.78/(b.zoom/100)}em;--round:${b.radius}px;--cols:${b.cols}">${html}</section>`;
+ return `<section data-angle="${b.angle||0}" class="b${t} ${t===68?"b52":""}" style="--artSize:${b.artSize||64}px;--artSpan:${artSpan(b.artSize||64)};--angle:${b.angle||0}deg;${freeStyle(b)}--topicWidth:${(101.05*b.span/6-1.05)}%;--blockW:${b.blockWidth}%;--tracks:${Math.round(b.span*2)};--span:${b.span};--minh:${b.space}cqw;background:${b.bg};color:${b.fg};--ink2:${b.fg};--ink:${ink};--accent:${b.accent};--tint:color-mix(in srgb,${b.accent} 16%,#f8fff4);--pad:${b.pad};--size:${b.size}cqw;--scale:${b.zoom/100};--horizontalTitle:${b.size*.34/(b.zoom/100)}em;--verticalTitle:${b.size/1.78/(b.zoom/100)}em;--round:${b.radius}px;--cols:${b.cols}">${html}</section>`;
 }
 function diagram(b,B,u,row){
  const {t,accent:a,rows:r}=b, n=r?.length, head=B+u("body");
@@ -1357,9 +1647,29 @@ async function convertBoard(html,title,S,author,selector){
  files.push([name,new Uint8Array(await blob.arrayBuffer())]);
  create("image",par,r,{naturalWidth:canvas.width,naturalHeight:canvas.height,isLoading:false,imageType:"image/png",originalName:e.alt||"figure.png",name});
  }
+ async function rotated(el,par,r,angle){
+ const copy=el.cloneNode(true),a=[el,...el.querySelectorAll("*")],b=[copy,...copy.querySelectorAll("*")];
+ for(let i=0;i<a.length;i++){
+ const cs=style(a[i]);
+ for(const k of cs)if(!k.startsWith("--")&&!k.startsWith("animation")&&!k.startsWith("transition"))b[i].style.setProperty(k,cs.getPropertyValue(k));
+ }
+ const wd=el.offsetWidth,ht=el.offsetHeight;
+ Object.assign(copy.style,{position:"relative",left:"0",top:"0",right:"auto",bottom:"auto",margin:"0",transform:"none",rotate:"none",width:wd+"px",height:ht+"px",containerType:"normal"});
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+wd+'" height="'+ht+'"><foreignObject width="100%" height="100%">'+new XMLSerializer().serializeToString(copy)+'</foreignObject></svg>';
+ const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await im.decode();
+ const canvas=document.createElement("canvas"),scale=Math.min(3,4096/Math.max(r.width,r.height));
+ canvas.width=Math.ceil(r.width*scale);canvas.height=Math.ceil(r.height*scale);
+ const ctx=canvas.getContext("2d");ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(angle*Math.PI/180);ctx.scale(scale,scale);ctx.drawImage(im,-wd/2,-ht/2,wd,ht);
+ const blob=await new Promise(ok=>canvas.toBlob(ok)),name=id()+".png";
+ files.push([name,new Uint8Array(await blob.arrayBuffer())]);
+ create("image",par,r,{naturalWidth:canvas.width,naturalHeight:canvas.height,isLoading:false,imageType:"image/png",originalName:"rotated.png",name});
+ }
  async function visit(e,par,root=false){
  const cs=style(e),r=e.getBoundingClientRect();
  if(cs.display==="none"||cs.visibility==="hidden"||+cs.opacity===0||e.matches("script,style,iframe,noscript,.tabl,[data-label]"))return;
+ if(e.matches(".free section[data-angle]")&&+e.dataset.angle){
+ await rotated(e,par,r,+e.dataset.angle);return
+ }
  if(e.matches("svg,img,canvas")){
  if(r.width&&r.height)try{await graphic(e,par,r,cs)}catch(err){warnings++}
  return;
@@ -1386,7 +1696,7 @@ function holstMenu(){
  const params=el(dlg,"","<summary>Параметры конвертации</summary>","details");
  const scale=field(params,"Масштаб",3,"number"),author=field(params,"ID автора","1460858034","number"),selector=field(params,"Селектор досок",".board");
  scale.min=.5;scale.step=.5;
- const main=action(dlg,"download","Скачать текущую доску",()=>run([[name.value,siteHTML()]]),"primary full");
+ const main=action(dlg,"download","Скачать текущую доску",async()=>run([[name.value,await siteHTML()]]),"primary full");
  main.disabled=!m.blocks.some(b=>!b.hidden);
  el(dlg,"rule");
  const upload=el(dlg,"","", "input");upload.type="file";upload.multiple=true;upload.accept=".html,.htm";upload.hidden=true;
@@ -1421,7 +1731,7 @@ const $=q=>document.querySelector(q),paper=$("#paper"),modal=$("dialog"),layers=
 const labels={brand:"Название школы",topic:"Тема справа",tag:"Метка",title:"Заголовок",subtitle:"Вторая строка",body:"Описание",root:"Главный элемент",code:"Код",formula:"Формула",edges:"Связи по номерам, например 1-2, 2-3"};
 const icons={46:"layers",47:"route",48:"route",49:"rows-3",50:"clock",51:"grid-2x2",52:"list-checks",53:"layout-template",54:"route",55:"book-open",56:"text-align-start",57:"pencil",58:"table-2",59:"clock",60:"list",61:"file-code",62:"image",63:"tag",64:"layers",65:"columns-2",66:"minus",67:"info",68:"house",69:"type",70:"circle-question-mark",71:"file-braces"};
 modal.onclose=()=>{if(!modal.open)modal.replaceChildren()};
-Object.assign(icons,{72:"pencil",73:"text-align-start",74:"clock",75:"columns-2",76:"info",77:"columns-2",78:"list-checks",79:"book-open",80:"pencil",81:"book-open",82:"list",83:"layout-template",84:"type"});const storage="adele.studio.4";
+Object.assign(icons,{72:"pencil",73:"text-align-start",74:"clock",75:"columns-2",76:"info",77:"columns-2",78:"list-checks",79:"book-open",80:"pencil",81:"book-open",82:"list",83:"layout-template",84:"type"});icons[101]="grid-2x2";newTypes.forEach((v,i)=>icons[85+i]=v[4]);const storage="adele.studio.4";
 let m=null,x=0,zoom=100,past=[],future=[],preview=false,delay;
 const current=()=>m.blocks[x];
 function notice(msg){clearTimeout(delay);$("#pop").textContent=msg;$("#pop").hidden=false;delay=setTimeout(()=>$("#pop").hidden=true,2500)}
@@ -1437,6 +1747,7 @@ function validate(data){
  const blocks=data.blocks.map(b=>{
  if(!lessonTypes.includes(b.t))throw Error("Проект содержит неподдерживаемые блоки");
  const sample=L(b.t);
+ if(b.t===101&&b.artSize===undefined&&b.pw>0)sample.artSize=b.pw;
  for(const k in sample){
  const v=b[k];if(v===undefined)continue;
  if(k==="rows"){
@@ -1451,13 +1762,311 @@ function validate(data){
  const a=data.blocks[i]?.adjust;
  if(blocks[i].t===62&&a&&Number.isFinite(a.width)&&a.width>0&&a.width<=100)blocks[i].adjust=a;
  }
- return {renamed:!!data.renamed,land:data.land===true,name:data.name,blocks};
+ return {canvas:Number.isFinite(data.canvas)?clamp(data.canvas,240,6000):0,free:!!data.free&&data.canvas>0,snap:!!data.snap,renamed:!!data.renamed,land:data.land===true,name:data.name,blocks};
+}
+let pages=[],active=-1,closed=[],clipboardBlock=null,dragBlock=null;
+const pageState=(doc)=>({doc,x:0,zoom:100,top:0,left:0,past:[],future:[]});
+function remember(){
+ if(active<0||!m)return;
+ Object.assign(pages[active],{doc:m,x,zoom,past,future});
+ if(!document.body.classList.contains("starting"))Object.assign(pages[active],{top:scroller.scrollTop,left:scroller.scrollLeft});
+}
+function snapshot(updated){
+ remember();
+ const packPage=({doc,x,zoom,top,left})=>({doc,x,zoom,top,left});
+ return {favorites,updated,active,pages:pages.map(packPage),closed:closed.map(packPage)};
+}
+function restore(raw){
+ const unpack=entry=>{
+ const state=pageState(validate(entry.doc));
+ state.x=Math.min(state.doc.blocks.length-1,Math.max(0,entry.x|0));
+ state.zoom=entry.zoom||100;state.left=entry.left||0;state.top=entry.top||0;
+ return state;
+ };
+ favorites=(raw.favorites||[]).map(f=>{try{return {key:String(f.key),label:String(f.label||""),block:validate({name:"",blocks:[L(53),f.block]}).blocks[1]}}catch{return null}}).filter(Boolean);
+ const next=raw.pages?raw.pages.map(unpack):[pageState(validate(raw))];
+ pages=next;closed=(raw.closed||[]).map(unpack);
+ if(!next.length){m=null;active=-1;return}
+ active=Math.max(0,Math.min(pages.length-1,raw.active|0));
+ const p=pages[active];m=p.doc;x=p.x;zoom=p.zoom;past=p.past;future=p.future;
+}
+function tabs(){
+ const tray=$("#tabs");const offset=tray.scrollLeft;tray.replaceChildren();
+ pages.forEach(({doc},i)=>{
+ const unit=el(tray,"tabUnit"+(active===i?" picked":""));
+ const tab=action(unit,doc.land?"monitor":"smartphone",doc.name,()=>activate(i),"pageTab"+(active===i?" picked":""));
+ tab.ariaPressed=String(i===active);
+ btn(unit,"x","Закрыть «"+doc.name+"»",()=>closePage(i),"closeTab");
+ tab.ondblclick=()=>{if(i===active)project()};
+ });
+ tray.scrollLeft=offset;
+ const picked=tray.children[active];if(picked){
+ if(picked.offsetLeft<tray.scrollLeft)tray.scrollLeft=picked.offsetLeft;
+ if(picked.offsetLeft+picked.offsetWidth>tray.scrollLeft+tray.clientWidth)tray.scrollLeft=picked.offsetLeft+picked.offsetWidth-tray.clientWidth;
+ }
+ $("#autoMode").classList.toggle("picked",!m.free);$("#manualMode").classList.toggle("picked",!!m.free);
+ $("#autoMode").ariaPressed=String(!m.free);$("#manualMode").ariaPressed=String(!!m.free);
+ $("#snap").hidden=!m.free;$("#snap").classList.toggle("picked",!!m.snap);
+ $("#snap").ariaPressed=String(!!m.snap);
+ $("#pasteBlock").hidden=!clipboardBlock;
+}
+function activate(i,skip=false){
+ if(!pages[i]||dragBlock||dragWidth)return;
+ if(!skip)remember();
+ const p=pages[i];active=i;m=p.doc;x=p.x;zoom=p.zoom;past=p.past;future=p.future;
+ modal.close();document.body.classList.remove("starting");$("aside").classList.remove("open");
+ render();scroller.scrollTop=p.top;scroller.scrollLeft=p.left;save();scheduleTools();
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)paper.animate([{opacity:.55,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:190,easing:"ease-out"});
+}
+function openDocument(doc){
+ remember();pages.push(pageState(doc));activate(pages.length-1,true);
+}
+function copyPage(){openDocument({...clone(m),name:m.name+" · копия",renamed:true})}
+function closePage(i=active){
+ if(dragWidth||dragBlock)return;
+ if(pages.length===1){
+ remember();closed.push(pages.pop());if(closed.length>8)closed.shift();
+ active=-1;m=null;past=[];future=[];x=0;freeObserver.disconnect();toolObserver.disconnect();paper.replaceChildren();$("#tabs").replaceChildren();layers.replaceChildren();
+ save();newBoard();return
+ }
+ remember();closed.push(pages.splice(i,1)[0]);if(closed.length>8)closed.shift();
+ activate(Math.min(i<active?active-1:active,pages.length-1),true);notice("Доска закрыта. Вернуть её можно в меню досок.");
+}
+function pageMenu(){
+ const d=dialog("Доски","","layers");
+ action(d,"file-plus","Новая доска",newBoard,"primary");
+ action(d,"pencil","Переименовать доску",project);
+ action(d,"copy","Создать копию доски",copyPage);
+ if(pages.length>1)action(d,"x","Закрыть текущую вкладку",()=>closePage());
+ if(closed.length){
+ el(d,"rule");el(d,"note","Недавно закрытые · до 8 досок");
+ closed.forEach((p,i)=>action(d,"undo-2",p.doc.name,()=>{remember();pages.push(closed.splice(i,1)[0]);activate(pages.length-1,true)}));
+ }
+}
+function copyBlock(){
+ if(!x)return;
+ clipboardBlock=clone(current());$("#pasteBlock").hidden=false;
+ notice("Блок скопирован. Выберите доску и нажмите «Вставить блок».");
+}
+function pasteBlock(){
+ if(!clipboardBlock)return;
+ const b=clone(clipboardBlock);b.px=-1;b.py=-1;b.pw=0;
+ change(()=>{m.blocks.splice(++x,0,b)});
+}
+function setupTabs(){
+ const assets=el(null,"");assets.id="quickAssets";$("#insertPic").after(assets);
+ action(assets,"grid-2x2","Фигуры и иконки",()=>library(),"outline");
+ btn(assets,"star","Избранное",()=>catalog(x+1,"Избранное"),"outline favorite");
+
+ const top=$("#tabrow");
+ btn(top,"plus","Добавить доску",newBoard);
+ btn(top,"ellipsis","Управление досками",pageMenu);
+ const mode=el(top,"modes line");
+ action(mode,"grid-2x2","Авто",()=>layoutMode(false)).id="autoMode";
+ action(mode,"route","Свободно",()=>layoutMode(true)).id="manualMode";
+ btn(mode,"grid-2x2","Привязка к сетке",()=>{m.snap=!m.snap;paper.classList.toggle("snap",!!m.snap);tabs();save()}).id="snap";
+ const paste=action($("aside"),"copy","Вставить блок",pasteBlock,"soft");paste.id="pasteBlock";paste.hidden=true;$("#insertPic").after(paste);
+}
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const freeScale=()=>paper.getBoundingClientRect().width/m.canvas;
+const freeY=()=>Math.round(paper.children[0].offsetHeight+10);
+function layoutMode(free){
+ if(free===!!m.free||dragBlock||dragWidth)return;
+ checkpoint();
+ if(free){
+ paper.querySelector(".chosen")?.classList.remove("chosen");
+ if(!m.canvas)m.canvas=paper.offsetWidth;
+ const ratio=m.canvas/paper.offsetWidth;
+ m.blocks.forEach((b,i)=>{
+ if(!i)return;if(b.px>=0){if(b.t===101)b.pw=b.artSize;return}
+ const s=paper.children[i];b.px=Math.round(s.offsetLeft*ratio);b.py=Math.round(s.offsetTop*ratio);b.pw=b.t===101?b.artSize:Math.round(s.offsetWidth*ratio);
+ });
+ }
+ m.free=free;render(false);save();
+ if(free)notice("Перетащите блок за текст или изображение. Щелчок открывает редактирование.");
+}
+function place(s,b){
+ s.style.setProperty("--px",b.px+"px");s.style.setProperty("--py",b.py+"px");s.style.setProperty("--pw",b.pw+"px");
+}
+function freeStyle(b){
+ return b.px>=0?'--px:'+b.px+'px;--py:'+b.py+'px;--pw:'+b.pw+'px;':"";
+}
+function freeHeight(){
+ if(!m?.free||!paper.offsetWidth||!paper.children.length)return;
+ let bottom=paper.children[0].offsetHeight;
+ for(let i=1;i<m.blocks.length;i++){
+ const node=paper.children[i];
+ if(node)bottom=Math.max(bottom,(node.getBoundingClientRect().bottom-paper.getBoundingClientRect().top)/freeScale());
+ }
+ const height=Math.ceil(Math.max(m.canvas*(m.land?.5625:1.35),bottom+m.canvas*.09+28));
+ if(paper.style.height!==height+"px")paper.style.height=height+"px";
+ return height;
+}
+const freeObserver=new ResizeObserver(()=>{freeHeight();scheduleTools()});
+function placeAll(){
+ freeObserver.disconnect();
+ if(!m.free)return;
+ let last=freeY();
+ const occupied=[];
+ m.blocks.forEach((b,i)=>{if(i&&b.px>=0&&b.pw)occupied.push({left:b.px,top:b.py,right:b.px+b.pw,bottom:b.py+paper.children[i].offsetHeight})});
+ m.blocks.forEach((b,i)=>{
+ const s=paper.children[i];freeObserver.observe(s);if(!i)return;
+ if(b.px<0||!b.pw){
+ b.pw=b.t===101?b.artSize:Math.round(m.canvas*(m.land?clamp(b.span/6,.27,.95):Math.min(.84,b.blockWidth/100)));
+ b.px=Math.round((m.canvas-b.pw)/2);b.py=last+12;
+ if(m.land){
+ const gap=16;
+ place(s,b);
+ const h=s.offsetHeight;
+ const ys=[freeY()+gap,...occupied.map(o=>o.bottom+gap)].sort((a,b)=>a-b);
+ const xs=[gap,...occupied.map(o=>o.right+gap)].sort((a,b)=>a-b);
+ search:for(const y of ys)for(const l of xs){
+ if(l+b.pw>m.canvas-gap)continue;
+ if(!occupied.some(o=>l<o.right+gap&&l+b.pw+gap>o.left&&y<o.bottom+gap&&y+h+gap>o.top)){b.px=l;b.py=y;break search}
+ }
+ }
+ occupied.push({left:b.px,top:b.py,right:b.px+b.pw,bottom:b.py+s.offsetHeight});
+ }
+ b.pw=clamp(b.pw,b.t===101?4:80,m.canvas);b.py=Math.max(0,b.py);b.px=clamp(b.px,0,m.canvas-b.pw);
+ place(s,b);fitRotated(s,b);last=Math.max(last,b.py+s.offsetHeight);
+ });
+ freeHeight();
+}
+function moveBlockTo(left,top,snap=false){
+ const b=current(),s=paper.children[x],quant=n=>Math.round(n/(snap?10:1))*(snap?10:1);
+ b.px=clamp(quant(left),0,m.canvas-b.pw);
+ b.py=Math.max(Math.round(m.canvas*(m.land?.03:.06)),quant(top));
+ place(s,b);fitRotated(s,b);freeHeight();scheduleTools();
+}
+function fitRotated(s,b){
+ if(!m.free||!b.angle)return;
+ const rad=b.angle*Math.PI/180,w=s.offsetWidth,h=s.offsetHeight;
+ const dx=(Math.abs(w*Math.cos(rad))+Math.abs(h*Math.sin(rad))-w)/2;
+ const dy=(Math.abs(w*Math.sin(rad))+Math.abs(h*Math.cos(rad))-h)/2;
+ b.px=clamp(b.px,Math.max(0,dx),Math.max(0,m.canvas-w-dx));
+ b.py=Math.max(b.py,Math.max(0,dy)+m.canvas*(m.land?.028:.058));
+ place(s,b);
+}
+function corners(s){
+ const b=current();
+ const start=(e,sx,sy)=>{
+ if(e.button!==0||dragWidth||dragBlock)return;
+ e.preventDefault();e.stopPropagation();
+ const h=e.currentTarget,box=s.getBoundingClientRect(),cx=box.left+box.width/2,cy=box.top+box.height/2;
+ const theta=(ev)=>Math.atan2(ev.clientY-cy,ev.clientX-cx)*180/Math.PI;
+ const r0=theta(e),ox=e.clientX,oy=e.clientY,old=clone(b),w=s.offsetWidth,ht=s.offsetHeight,k=freeScale();
+ const rad=b.angle*Math.PI/180,cs=Math.cos(rad),sn=Math.sin(rad);
+ const label=el(s,"angleRead");label.hidden=true;let changed=false;
+ dragWidth=h;h.setPointerCapture(e.pointerId);
+ h.onpointermove=ev=>{
+ const dx=(ev.clientX-ox)/k,dy=(ev.clientY-oy)/k;
+ if(!changed&&Math.hypot(dx,dy)<2)return;
+ if(!changed){checkpoint();changed=true;paper.classList.add("moving");label.hidden=false}
+ if(!sx){
+ const inc=ev.shiftKey?15:1;
+ b.angle=Math.round((old.angle+theta(ev)-r0)/inc)*inc;
+ b.angle=((b.angle+540)%360+360)%360-180;
+ b.px=old.px;b.py=old.py;
+ s.style.setProperty("--angle",b.angle+"deg");label.textContent=b.angle+"°";
+ }else{
+ const u=dx*cs+dy*sn,v=-dx*sn+dy*cs;
+ const ratio=clamp(1+(u*sx*w+v*sy*ht)/(w*w+ht*ht),(b.t===101?4:80)/w,m.canvas/w);
+ b.pw=Math.round(w*ratio);if(b.t===101)b.artSize=b.pw;
+ if(b.t!==101&&b.t!==62){
+ b.zoom=clamp(Math.round(old.zoom*ratio),45,260);b.size=clamp(old.size*ratio,1,16);
+ s.style.setProperty("--scale",b.zoom/100);s.style.setProperty("--size",b.size+"cqw");
+ }
+ s.style.setProperty("--pw",b.pw+"px");
+ const dw=b.pw-w,dh=s.offsetHeight-ht;
+ b.px=clamp(old.px+(sx*dw*cs-sy*dh*sn-dw)/2,0,m.canvas-b.pw);
+ b.py=Math.max(0,old.py+(sx*dw*sn+sy*dh*cs-dh)/2);
+ syncWidth(b.t===101?b.pw:Math.round(b.pw/m.canvas*100));
+ label.textContent=b.pw+" × "+s.offsetHeight;
+ }
+ place(s,b);fitRotated(s,b);freeHeight();scheduleTools()
+ };
+ const end=ev=>{
+ h.onpointermove=h.onpointerup=h.onpointercancel=h.onlostpointercapture=null;
+ dragWidth=null;label.remove();paper.classList.remove("moving");
+ if(changed){
+ if(ev.type==="pointercancel")Object.assign(b,old);
+ render();save();
+ }
+ };
+ h.onpointerup=h.onpointercancel=h.onlostpointercapture=end;
+ };
+ for(const sx of [-1,1])for(const sy of [-1,1]){
+ const h=btn(s,null,"Изменить размер",()=>{},"corner");
+ h.classList.add(sx<0?"west":"east",sy<0?"north":"south");Object.assign(h.style,{left:sx<0?"0":"100%",top:sy<0?"0":"100%",cursor:sx===sy?"nwse-resize":"nesw-resize"});
+ h.onpointerdown=e=>start(e,sx,sy);
+ }
+ const turn=btn(s,"redo-2","Повернуть · Shift для шага 15°",()=>{},"turnHandle");
+ turn.onpointerdown=e=>start(e,0,0);
+ turn.ondblclick=()=>change(()=>b.angle=0,false);
+}
+function focusAt(e,target){
+ target.focus({preventScroll:true});
+ const caret=document.caretPositionFromPoint?.(e.clientX,e.clientY);
+ if(caret&&target.contains(caret.offsetNode))window.getSelection().collapse(caret.offsetNode,caret.offset);
+ else if(document.caretRangeFromPoint){
+ const r=document.caretRangeFromPoint(e.clientX,e.clientY);
+ if(r&&target.contains(r.startContainer)){const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r)}
+ }
+}
+function startDrag(e){
+ if(!m.free||preview||!x||e.button!==0||dragWidth||dragBlock)return;
+ const target=e.target.closest("[contenteditable]"),pic=e.target.closest("img");
+ const s=paper.children[x],b=current(),left=b.px,top=b.py,k=freeScale(),ox=e.clientX,oy=e.clientY;
+ const sl=scroller.scrollLeft,st=scroller.scrollTop;
+ e.preventDefault();e.stopPropagation();
+ document.activeElement?.blur();
+ dragBlock=s;let moved=false,frame=0,lastEvent=e;
+ s.setPointerCapture(e.pointerId);
+ function update(){
+ const ev=lastEvent;
+ moveBlockTo(left+(ev.clientX-ox+scroller.scrollLeft-sl)/k,top+(ev.clientY-oy+scroller.scrollTop-st)/k,m.snap&&!ev.altKey);
+ }
+ function tick(){
+ if(!moved||dragBlock!==s)return;
+ const r=scroller.getBoundingClientRect(),ev=lastEvent;
+ const speed=(v,l,h)=>v<l+32?-12:v>h-32?12:0;
+ const dx=speed(ev.clientX,r.left,r.right),dy=speed(ev.clientY,r.top,r.bottom);
+ if(dx||dy){scroller.scrollBy(dx,dy);update()}
+ frame=requestAnimationFrame(tick);
+ }
+ s.onpointermove=ev=>{
+ if(!moved&&Math.hypot(ev.clientX-ox,ev.clientY-oy)<3)return;
+ lastEvent=ev;
+ if(!moved){checkpoint();moved=true;paper.classList.add("moving");tick()}
+ update();
+ };
+ function stop(ev){
+ if(!dragBlock)return;
+ cancelAnimationFrame(frame);dragBlock=null;s.onpointermove=s.onpointerup=s.onpointercancel=s.onlostpointercapture=null;
+ paper.classList.remove("moving");
+ if(moved){if(ev.type==="pointercancel")moveBlockTo(left,top);save()}
+ else if(ev.type==="pointerup"){if(target)focusAt(ev,target);else if(pic)photo()}
+ scheduleTools();
+ }
+ s.onpointerup=s.onpointercancel=s.onlostpointercapture=stop;
+}
+function addGrip(s){
+ const grip=btn(s,"grip-vertical","Переместить блок",()=>{},"grip");
+ grip.onpointerdown=startDrag;
+}
+function freeKeys(e){
+ if(e.target.isContentEditable||e.target.matches("input,textarea,select")||!x)return;
+ if(e.key==="Delete"){e.preventDefault();remove();return}
+ if(!m.free)return;
+ const step=e.shiftKey?10:1,delta={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
+ if(!delta)return;
+ e.preventDefault();if(!e.repeat)checkpoint();const b=current();moveBlockTo(b.px+delta[0],b.py+delta[1]);save();
 }
 let db=null,version=0,localTime=0;
 function loadDraft(){
  try{
  const raw=JSON.parse(localStorage.getItem(storage));
- if(raw){m=validate(raw);localTime=raw.updated||0}
+ if(raw){restore(raw);localTime=raw.updated||0}
  }catch{}
  try{
  const open=indexedDB.open("AdeleStudioDraft",1);
@@ -1468,7 +2077,7 @@ function loadDraft(){
  const request=db.transaction("drafts").objectStore("drafts").get("last");
  request.onsuccess=()=>{
  if(!version&&request.result&&request.result.updated>localTime){
- try{m=validate(request.result);newBoard()}catch{}
+ try{restore(request.result);newBoard()}catch{}
  }
  };
  };
@@ -1482,19 +2091,30 @@ function save(){
  $("#saved").innerHTML=ok?icon("check")+"Сохранено":"Не сохранено";
  if(!ok)notice("Нет места для черновика. Скачайте доску в .holst или HTML.");
  }
- const fallback=()=>{try{localStorage.setItem(storage,JSON.stringify({...m,updated:stamp}));result(true)}catch{result(false)}};
+ const fallback=()=>{try{localStorage.setItem(storage,JSON.stringify(snapshot(stamp)));result(true)}catch{result(false)}};
  if(!db)return fallback();
  try{
  const tx=db.transaction("drafts","readwrite");
  tx.oncomplete=()=>{try{localStorage.removeItem(storage)}catch{}result(true)};
  tx.onabort=fallback;
- tx.objectStore("drafts").put({...m,updated:stamp},"last");
+ tx.objectStore("drafts").put(snapshot(stamp),"last");
  }catch{fallback()}
 }
 function checkpoint(){past.push([clone(m),x]);if(past.length>45)past.shift();future=[]}
-function change(fn,reveal=true){checkpoint();fn();render(reveal);save()}
+function change(fn,reveal=true){
+ const animate=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const positions=new Map();
+ if(animate)m.blocks.forEach((b,i)=>{const s=paper.children[i];if(s)positions.set(b,[s.offsetLeft,s.offsetTop])});
+ checkpoint();fn();render(reveal);save();
+ if(animate)m.blocks.forEach((b,i)=>{
+ const node=paper.children[i],before=positions.get(b);
+ if(!before){node.animate([{opacity:.3,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:220,easing:"ease-out"});return}
+ const dx=before[0]-node.offsetLeft,dy=before[1]-node.offsetTop;
+ if((dx||dy)&&Math.abs(dy)<650)node.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:210,easing:"ease-out"});
+ });
+}
 function step(a,b){if(!a.length)return;b.push([clone(m),x]);[m,x]=a.pop();render(true);save()}
-function caption(b){return b.t===53?"Шапка и обложка":b.t===55?"Определение":b.title?.trim()||P[b.t][0]}
+function caption(b){return b.t===101?b.asset:b.t===53?"Шапка и обложка":b.t===55?"Определение":b.title?.trim()||P[b.t][0]}
 function structure(){
  layers.replaceChildren();$("#count").textContent=m.blocks.length;
  m.blocks.forEach((b,i)=>{
@@ -1506,7 +2126,7 @@ function structure(){
  });
 }
 function move(i,j){change(()=>{m.blocks.splice(j,0,m.blocks.splice(i,1)[0]);x=j})}
-function duplicate(){if(x)change(()=>{m.blocks.splice(x+1,0,clone(current()));x++})}
+function duplicate(){if(x)change(()=>{const b=clone(current());if(m.free){b.px=clamp(b.px+26,0,m.canvas-b.pw);b.py+=36}m.blocks.splice(x+1,0,b);x++})}
 function remove(){if(x)change(()=>{m.blocks.splice(x,1);x=Math.min(x,m.blocks.length-1)})}
 const dims=$("#dimensions"),scroller=$("#scroll");
 let dragWidth=null,layoutFrame=0;
@@ -1520,21 +2140,27 @@ function positionTools(){
  const clamped=Math.max(6,Math.min(left,scroller.clientWidth-bar.offsetWidth-6));
  bar.style.visibility=box.right<view.left||box.left>view.right?"hidden":"visible";
  bar.style.left=(scroller.scrollLeft+clamped)+"px";
- bar.style.top=(scroller.scrollTop+box.bottom-view.top+7)+"px";
+ bar.style.top=(scroller.scrollTop+box.bottom-view.top+(section.classList.contains("tiny")?24:7))+"px";
 }
 function scheduleTools(){if(!layoutFrame)layoutFrame=requestAnimationFrame(positionTools)}
 const toolObserver=new ResizeObserver(scheduleTools);
 scroller.addEventListener("scroll",scheduleTools,{passive:true});
 function measure(){
  const b=current();
+ if(b.t===101)return {min:4,max:m.free?m.canvas:paper.offsetWidth,val:assetSize(b),step:1};
+ if(m.free&&x)return {min:Math.ceil(80/m.canvas*100),max:100,val:Math.round(b.pw/m.canvas*100),step:1};
  return m.land?{min:2,max:12,val:Math.round(b.span*2),step:1}:{min:35,max:100,val:b.blockWidth,step:1};
 }
 function syncWidth(value){
  const slider=$("#blockRange");if(!slider)return;
  slider.value=value;
- const desc=m.land?value+" из 12 колонок":value+"% ширины доски";
+ const art=current().t===101,grid=m.land&&!(m.free&&x);const desc=art?value+" px":grid?value+" из 12 колонок":value+"% ширины доски";
  slider.setAttribute("aria-valuetext",desc);
- $("#blockValue").textContent=m.land?value+"/12":value+"%";
+ if(art){
+ $("#blockValue").value=value;
+ $("#sizePresets").value=[8,12,16,24,32,48,64,96,128].includes(value)?String(value):"";
+ paper.children[x].classList.toggle("tiny",value<48)
+ }else $("#blockValue").textContent=grid?value+"/12":value+"%";
  $("#shrink").disabled=value<=+slider.min;
  $("#grow").disabled=value>=+slider.max;
 }
@@ -1543,7 +2169,13 @@ function updateWidth(value){
  const next=Math.max(min,Math.min(max,Math.round(value)));
  if(next===val)return;
  const b=current(),section=paper.children[x];
- if(m.land){b.span=next/2;section.style.setProperty("--tracks",next);if(!x)section.style.setProperty("--topicWidth",(101.05*next/12-1.05)+"%")}
+ if(b.t===101){
+ b.artSize=next;
+ section.style.setProperty("--artSize",next+"px");section.style.setProperty("--artSpan",artSpan(next));
+ if(m.free){b.px=clamp(b.px+(b.pw-next)/2,0,m.canvas-next);b.py=Math.max(0,b.py+(b.pw-next)/2);b.pw=next;place(section,b);fitRotated(section,b);freeHeight()}
+ }else if(m.free&&x){
+ const w=Math.round(m.canvas*next/100);b.px=clamp(b.px+(b.pw-w)/2,0,m.canvas-w);b.pw=w;place(section,b);fitRotated(section,b);freeHeight()
+ }else if(m.land){b.span=next/2;section.style.setProperty("--tracks",next);if(!x)section.style.setProperty("--topicWidth",(101.05*next/12-1.05)+"%")}
  else{b.blockWidth=next;section.style.setProperty("--blockW",next+"%")}
  syncWidth(next);scheduleTools();
 }
@@ -1556,7 +2188,7 @@ function beginSizing(e,side){
  e.preventDefault();e.stopPropagation();
  const control=e.currentTarget,css=getComputedStyle(paper);
  const size=paper.getBoundingClientRect().width-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
- const pitch=m.land?(size+size*.0105)/12:size/200;
+ const pitch=current().t===101?(m.free?freeScale():1)/2:m.free&&x?paper.getBoundingClientRect().width/200:m.land?(size+size*.0105)/12:size/200;
  const start=measure().val,origin=e.clientX;
  dragWidth=control;control.setPointerCapture(e.pointerId);
  document.body.classList.add("dragSize");
@@ -1579,24 +2211,34 @@ function beginSizing(e,side){
 }
 function attachTools(){
  toolObserver.disconnect();
- paper.querySelectorAll(".resizeEdge").forEach(e=>e.remove());
+ paper.querySelectorAll(".resizeEdge,.grip,.corner,.turnHandle").forEach(e=>e.remove());
  dims.replaceChildren();
  if(preview)return;
  const section=paper.children[x];
- toolObserver.observe(section);toolObserver.observe(scroller);toolObserver.observe(bar);
- el(dims,"caption",c(P[current().t][0]));
+ if(m.free&&x)corners(section);toolObserver.observe(section);toolObserver.observe(scroller);toolObserver.observe(bar);
+ const isArt=current().t===101;el(dims,"caption",c(isArt?current().asset:P[current().t][0]));
  if(x||m.land){
- el(dims,"sep");el(dims,"dimLabel","Ширина","span");
+ el(dims,"sep");el(dims,"dimLabel",isArt?"Размер":"Ширина","span");
  const {min,max,val}=measure();
- btn(dims,"minus","Сузить блок",()=>widthStep(measure().val-(m.land?1:5))).id="shrink";
+ btn(dims,"minus","Сузить блок",()=>widthStep(measure().val-(isArt||m.land?1:5))).id="shrink";
  const slider=el(dims,"","","input");
  Object.assign(slider,{type:"range",id:"blockRange",min,max,step:1,value:val});
  slider.setAttribute("aria-label","Ширина блока");
  let started=false;
  slider.oninput=()=>{if(!started){checkpoint();started=true}updateWidth(+slider.value)};
  slider.onchange=slider.onblur=()=>{if(started){started=false;save()}};
- btn(dims,"plus","Расширить блок",()=>widthStep(measure().val+(m.land?1:5))).id="grow";
- el(dims,"","","output").id="blockValue";
+ btn(dims,"plus","Расширить блок",()=>widthStep(measure().val+(isArt||m.land?1:5))).id="grow";
+ if(isArt){
+ const number=el(dims,"assetNumber","","input");
+ Object.assign(number,{id:"blockValue",type:"number",min,max,step:1,value:val,ariaLabel:"Размер в пикселях"});
+ number.onchange=()=>{widthStep(clamp(Math.round(+number.value||min),min,max));syncWidth(measure().val)};
+ number.onkeydown=ev=>{if(ev.key==="Enter")number.blur()};
+ el(dims,"pixelUnit","px","span");
+ const picks=el(dims,"","","select");picks.id="sizePresets";picks.ariaLabel="Быстрый выбор размера";
+ picks.add(new Option("Размер",""));picks.options[0].disabled=true;
+ for(const n of [8,12,16,24,32,48,64,96,128])picks.add(new Option(n+" px",n));
+ picks.onchange=()=>widthStep(+picks.value);
+ }else el(dims,"","","output").id="blockValue";
  btn(dims,"columns-2","На всю ширину",()=>widthStep(max)).id="fullWidth";
  syncWidth(val);
  for(const sign of (x?[-1,1]:[1])){
@@ -1612,7 +2254,7 @@ function toolbar(){
  bar.replaceChildren();
  action(bar,"plus","Блок",()=>catalog(x+1),"primary").title="Вставить блок после выбранного";
  el(bar,"sep");
- if(current().t!==66)action(bar,"pencil",current().rows?"Данные":"Текст",()=>settings(false));
+ if(current().t===101)action(bar,"grid-2x2","Фигура",()=>library(true));else if(current().t!==66)action(bar,"pencil",current().rows?"Данные":"Текст",()=>settings(false));
  if(current().rows)btn(bar,"list-plus","Добавить строку",()=>{
  const b=current(),i=b.rows.length;
  change(()=>b.rows.push(["Новый пункт",[49,50].includes(b.t)?"10":[63,64].includes(b.t)?"":"Описание"]),false);
@@ -1623,10 +2265,10 @@ function toolbar(){
  if(current().t===62)action(bar,"image","Правка фото",photo,"soft");
  if(x){
  el(bar,"sep");
- btn(bar,"arrow-up","Переместить выше",()=>move(x,x-1)).disabled=x<=1;
- btn(bar,"arrow-down","Переместить ниже",()=>move(x,x+1)).disabled=x===m.blocks.length-1;
- btn(bar,"copy","Дублировать",duplicate);
- btn(bar,"trash","Удалить блок",remove,"danger");
+ btn(bar,"arrow-up",m.free?"На слой назад":"Переместить выше",()=>move(x,x-1)).disabled=x<=1;
+ btn(bar,"arrow-down",m.free?"На слой вперёд":"Переместить ниже",()=>move(x,x+1)).disabled=x===m.blocks.length-1;
+ btn(bar,"copy","Дублировать",duplicate);btn(bar,"layers","Копировать на другую доску",copyBlock);
+ btn(bar,"star","Сохранить блок в избранное",saveFavorite);btn(bar,"trash","Удалить блок",remove,"danger");
  }
 }
 function select(i,reveal=false){
@@ -1639,13 +2281,21 @@ function select(i,reveal=false){
 }
 function render(reveal=false){
  $("#project").innerHTML="<span>"+c(m.name)+"</span>"+icon("chevron-down");
- paper.classList.toggle("land",m.land);resize(zoom);
+ tabs();paper.classList.toggle("land",m.land);paper.classList.toggle("free",!!m.free);paper.classList.toggle("snap",!!m.snap);
+ paper.style.height="";paper.style.minHeight="";resize(zoom);
  paper.innerHTML=m.blocks.map(b=>renderBlock(b,!preview)).join("")+'<div class="base"></div>';
- select(x,reveal);
+ placeAll();select(x,reveal);
 }
 function index(e){return [...paper.children].indexOf(e.target.closest("section"))}
-paper.addEventListener("pointerdown",e=>{const i=index(e);if(!preview&&i>=0&&i!==x)select(i)});
-paper.onclick=e=>{if(!preview&&e.target.hasAttribute("data-photo"))photo()};
+paper.addEventListener("pointerdown",e=>{
+ const i=index(e);if(preview||i<0)return;
+ if(i!==x)select(i);
+ if(m.free&&i&&!e.target.closest("button")){
+ if(e.target.closest("[contenteditable]")===document.activeElement&&!e.altKey)return;
+ startDrag(e);
+ }
+});
+paper.onclick=e=>{if(!preview&&(!m.free||e.target.localName!=="img")&&e.target.hasAttribute("data-photo"))photo()};
 let editing=false;
 paper.onfocusin=e=>{if(index(e)>=0&&x!==index(e))select(index(e));editing=false};
 paper.oninput=e=>{
@@ -1659,7 +2309,7 @@ paper.oninput=e=>{
  if(key.includes(".")){
  const [i,j]=key.split(".");b.rows[i][j]=value;
  }else b[key]=value;
- structure();save();
+ structure();if(!x)tabs();save();
 };
 paper.onfocusout=e=>{
  const i=index(e);if(!editing||i<0)return;editing=false;
@@ -1667,7 +2317,7 @@ paper.onfocusout=e=>{
  if([49,50].includes(b.t))for(const r of b.rows){const n=Number(r[1].replace(",","."));if(!Number.isFinite(n)||n<0){r[1]="0";notice("Для диаграммы нужны неотрицательные числа.")}}
  save();
  if([48,49,50,64].includes(b.t))setTimeout(()=>{
- if(s.isConnected&&s.contains(document.activeElement)&&m.blocks[i]===b){
+ if(dragBlock===s)return;if(s.isConnected&&s.contains(document.activeElement)&&m.blocks[i]===b){
  const box=document.createElement("div");box.innerHTML=renderBlock(b,true);
  if(b.t===48||b.t===50)s.querySelector(b.t===48?".network":"svg").replaceWith(box.querySelector(b.t===48?".network":"svg"));
  if(b.t===49)s.querySelectorAll(".eduTrack").forEach((el,j)=>el.replaceWith(box.querySelectorAll(".eduTrack")[j]));
@@ -1675,24 +2325,61 @@ paper.onfocusout=e=>{
  }else if(s.isConnected&&m.blocks[i]===b){s.outerHTML=renderBlock(b,true);paper.children[i].classList.toggle("chosen",x===i);if(x===i)attachTools();else scheduleTools()}
  },0);
 };
-function choosePhoto(add=false){
- const input=document.createElement("input");input.type="file";input.accept="image/*";
- input.onchange=()=>{if(input.files[0])openPhoto(input.files[0],add)};
+function photoPicker(pos=x+1){
+ const d=dialog("Добавить фото","","image");
+ const zone=el(d,"dropPics",icon("images")+"<h3>Перетащите фото сюда</h3><div class='note'>Или вставьте из буфера обмена · Ctrl + V</div>");
+ action(zone,"folder-open","Выбрать файлы",()=>{},"primary");
+ zone.onclick=()=>choosePhoto(true,pos);
+ zone.ondragover=e=>{e.preventDefault();zone.classList.add("over")};
+ zone.ondragleave=()=>zone.classList.remove("over");
+ zone.ondrop=e=>{e.preventDefault();receivePictures(e.dataTransfer.files,pos)};
+ zone.dataset.pos=pos;
+ el(d,"note","Один файл откроется в редакторе. Несколько фото добавятся отдельными блоками. Каждое можно отредактировать позже.");
+}
+async function decodePhoto(file){
+ const im=await createImageBitmap(file),canvas=document.createElement("canvas"),ratio=Math.min(1,2200/Math.max(im.width,im.height));
+ canvas.width=Math.max(1,im.width*ratio);canvas.height=Math.max(1,im.height*ratio);canvas.getContext("2d").drawImage(im,0,0,canvas.width,canvas.height);im.close();
+ return canvas.toDataURL("image/webp",.95);
+}
+async function receivePictures(files,pos=x+1){
+ const images=[...files].filter(f=>f.type.startsWith("image/"));
+ const d=dialog("Подготовка фото","","image"),status=el(d,"note","Загрузка…");
+ if(!images.length){status.textContent="Выберите изображение в формате JPG, PNG или WebP.";action(d,"image","Выбрать снова",()=>photoPicker(pos));return}
+ const blocks=[];let errors=0;
+ for(const f of images){
+ if(!status.isConnected||!d.open)return;
+ status.textContent="Открываю "+f.name;
+ try{
+ const source=await decodePhoto(f);
+ if(!status.isConnected||!d.open)return;
+ if(images.length===1){await editPhoto(source,true,null,pos);return}
+ blocks.push({...L(62),source,photo:source,adjust:{width:100}});
+ }catch{errors++}
+ }
+ if(!status.isConnected||!d.open)return;
+ if(!blocks.length){status.textContent="Не удалось открыть фото. Попробуйте JPG, PNG или WebP.";action(d,"image","Выбрать снова",()=>photoPicker(pos));return}
+ d.close();$("aside").classList.remove("open");
+ change(()=>{m.blocks.splice(pos,0,...blocks);x=pos});
+ notice("Добавлено фото — "+blocks.length+(errors?". Пропущено — "+errors:""));
+}
+function choosePhoto(add=false,pos=x+1){
+ const input=document.createElement("input");input.type="file";input.accept="image/*";input.multiple=add;
+ input.onchange=async()=>{
+ if(!input.files.length)return;
+ if(add)return receivePictures(input.files,pos);
+ try{await editPhoto(await decodePhoto(input.files[0]),false)}catch{alert("Не удалось открыть фото")}
+ };
  input.click();
 }
 function photo(){if(current().photo)editPhoto(current().source||current().photo,false,current().adjust);else choosePhoto()}
-async function openPhoto(file,add){
- try{
- const im=await createImageBitmap(file),canvas=document.createElement("canvas"),ratio=Math.min(1,2200/Math.max(im.width,im.height));
- canvas.width=Math.max(1,im.width*ratio);canvas.height=Math.max(1,im.height*ratio);canvas.getContext("2d").drawImage(im,0,0,canvas.width,canvas.height);im.close();
- await editPhoto(canvas.toDataURL("image/webp",.95),add)
- }catch{notice("Не удалось открыть изображение")}
-}
-async function editPhoto(src,add,initial){
+async function editPhoto(src,add,initial,pos=x+1){
  const image=new Image();image.src=src;await image.decode();
- const d=dialog("Изображение","imagePanel","image");
- const canvas=el(d,"","","canvas");canvas.id="imgEdit";
- const defaults={turn:0,flip:false,ratio:"original",scale:100,left:50,top:50,light:100,contrast:100,width:90};
+ const d=dialog("Редактор фото","imagePanel wide","image");
+ const layout=el(d,"photoControls"),left=el(layout,""),controls=el(layout,"");
+ const canvas=el(left,"","","canvas");canvas.id="imgEdit";
+ el(left,"note","Перетащите фото внутри рамки, чтобы выбрать фрагмент. Колесо мыши меняет приближение.");
+ const caption=field(left,"Подпись",add?"":current().body);
+ const defaults={turn:0,flip:false,ratio:"original",scale:100,left:50,top:50,light:100,contrast:100,width:100};
  const a={...defaults,...initial};
  function draw(full=false){
  const odd=a.turn%2,sw=odd?image.height:image.width,sh=odd?image.width:image.height;
@@ -1708,38 +2395,54 @@ async function editPhoto(src,add,initial){
  ctx.filter="brightness("+a.light+"%) contrast("+a.contrast+"%)";
  ctx.drawImage(image,-image.width/2,-image.height/2);
  }
- const tools=el(d,"line");
+ const tools=el(controls,"line");
  btn(tools,"undo-2","Повернуть влево",()=>{a.turn=(a.turn+3)%4;draw()});
  btn(tools,"redo-2","Повернуть вправо",()=>{a.turn=(a.turn+1)%4;draw()});
  action(tools,null,"Отразить",()=>{a.flip=!a.flip;draw()},"soft");
- action(tools,null,"Сбросить",()=>editPhoto(src,add));
- const ratio=field(d,"Кадрирование",a.ratio,"select",[["original","Исходные пропорции"],["1","Квадрат"],[String(16/9),"16 × 9"],[String(4/3),"4 × 3"],["0.75","3 × 4"]]);
+ action(tools,null,"Сбросить",()=>editPhoto(src,add,null,pos));
+ const ratio=field(controls,"Кадрирование",a.ratio,"select",[["original","Исходные пропорции"],["1","Квадрат"],[String(16/9),"16 × 9"],[String(4/3),"4 × 3"],["0.75","3 × 4"]]);
  ratio.oninput=()=>{a.ratio=ratio.value;draw()};
  for(const pair of [[["scale","Приближение",100,350],["width","Ширина на доске",15,100]],[["left","По горизонтали",0,100],["top","По вертикали",0,100]],[["light","Яркость",30,180],["contrast","Контраст",30,180]]]){
- const line=el(d,"line");
+ const line=el(controls,"line");
  for(const [key,label,min,max] of pair){
- const input=field(line,label,a[key],"range");Object.assign(input,{min,max,value:a[key]});
+ const input=field(line,label,a[key],"range");input.dataset.adjust=key;Object.assign(input,{min,max,value:a[key]});
  input.oninput=()=>{a[key]=+input.value;input.previousElementSibling.textContent=label+" · "+a[key]+"%";draw()};input.oninput();
  }}
- const buttons=el(d,"line");action(buttons,"folder-open","Заменить",()=>choosePhoto(add),"soft");spacer(buttons);
+ const adjust=(key,v)=>{const input=controls.querySelector('[data-adjust="'+key+'"]');input.value=v;input.oninput()};
+ canvas.onwheel=e=>{e.preventDefault();adjust("scale",a.scale-10*Math.sign(e.deltaY))};
+ canvas.onpointerdown=e=>{
+ e.preventDefault();canvas.setPointerCapture(e.pointerId);
+ const startX=e.clientX,startY=e.clientY,l=a.left,t=a.top;
+ const sw=a.turn%2?image.height:image.width,sh=a.turn%2?image.width:image.height;
+ const rect=canvas.getBoundingClientRect(),k=Math.max(rect.width/sw,rect.height/sh)*a.scale/100;
+ canvas.onpointermove=ev=>{
+ if(sw*k>rect.width+1)adjust("left",l-(ev.clientX-startX)*100/(sw*k-rect.width));
+ if(sh*k>rect.height+1)adjust("top",t-(ev.clientY-startY)*100/(sh*k-rect.height));
+ };
+ canvas.onlostpointercapture=()=>canvas.onpointermove=null;
+ };
+ const buttons=el(d,"line");action(buttons,"folder-open","Заменить",()=>choosePhoto(add,pos),"soft");spacer(buttons);
  action(buttons,"check",add?"На доску":"Применить",()=>{
  draw(true);
  const data=canvas.toDataURL("image/webp",.95);
  modal.close();$("aside").classList.remove("open");
  change(()=>{
- if(add){m.blocks.splice(x+1,0,L(62));x++}
- Object.assign(current(),{source:src,photo:data,adjust:a})
+ if(add){m.blocks.splice(pos,0,L(62));x=pos}
+ Object.assign(current(),{source:src,photo:data,adjust:a,body:caption.value})
  },add);
  },"primary");
 }
-function addPic(){choosePhoto(true)}
+function addPic(){photoPicker()}
 window.addEventListener("paste",e=>{
- if(!m||modal.open||preview||document.body.classList.contains("starting"))return;
- const file=[...e.clipboardData.files].find(f=>f.type.startsWith("image/"));
- if(file){e.preventDefault();openPhoto(file,true)}
+ if(!m||preview||document.body.classList.contains("starting"))return;
+ const zone=modal.querySelector(".dropPics");
+ if(modal.open&&!zone)return;
+ const files=[...e.clipboardData.files].filter(f=>f.type.startsWith("image/"));
+ if(files.length){e.preventDefault();receivePictures(files,zone?+zone.dataset.pos:x+1)}
+ else if(!modal.open&&clipboardBlock&&!e.target.isContentEditable&&!e.target.matches("input,textarea")){e.preventDefault();pasteBlock()}
 });
-paper.ondragover=e=>{if(!preview&&e.dataTransfer.types.includes("Files"))e.preventDefault()};
-paper.ondrop=e=>{if(preview)return;e.preventDefault();const file=e.dataTransfer.files[0];if(file?.type.startsWith("image/"))openPhoto(file,true)};
+scroller.ondragover=e=>{if(!preview&&e.dataTransfer.types.includes("Files"))e.preventDefault()};
+scroller.ondrop=e=>{if(preview||!e.dataTransfer.files.length)return;e.preventDefault();receivePictures(e.dataTransfer.files)};
 function settings(design){
  const b=clone(current()),t=b.t,d=dialog(P[t][0],b.rows&&!design?"wide":"",icons[t]);
  const edit=(parent,label,obj,k,type="text",opts=[])=>{
@@ -1749,7 +2452,7 @@ function settings(design){
  if(design){
  const colors=el(d,"line");
  for(const [k,l] of [["fg","Текст"],["accent","Акцент"],["bg","Фон"]])edit(colors,l,b,k,"color");
- for(const [k,l,min,max] of [...(t!==53?[["space","Минимальная высота",0,65]]:[]),["size","Заголовок",2,9],["zoom","Размер текста, %",70,160],["pad","Отступы",0,160],["radius","Скругление",0,60],["cols","Столбцы",1,4]]){
+ for(const [k,l,min,max] of [...(m.free&&t!==53?[["angle","Поворот, °",-180,180]]:[]),...(t!==53?[["space","Минимальная высота",0,65]]:[]),["size","Заголовок",2,9],["zoom","Размер текста, %",70,160],["pad","Отступы",0,160],["radius","Скругление",0,60],["cols","Столбцы",1,4]]){
  if(k==="cols"&&![51,52,65,68].includes(t))continue;
  const control=edit(d,l,b,k,"range");Object.assign(control,{min,max,step:k==="size"?.1:1,value:b[k]});
  const span=control.previousElementSibling;
@@ -1766,7 +2469,7 @@ function settings(design){
  b.rows.forEach((pair,i)=>{
  const item=el(rows,"line item",String(i+1));
  edit(item,_e[t][0],pair,0);
- if(![63,64,78,82].includes(t)){
+ if(![63,64,78,82,98].includes(t)){
  const num=[49,50].includes(t),input=edit(item,_e[t][1],pair,1,num?"number":"area");if(num){input.min=0;input.step="any"}
  }
  for(const v of [-1,1])btn(item,v<0?"arrow-up":"arrow-down",v<0?"Выше":"Ниже",()=>{b.rows.splice(i+v,0,b.rows.splice(i,1)[0]);refresh()}).disabled=!b.rows[i+v];
@@ -1783,35 +2486,168 @@ function settings(design){
  },"primary");
  done.style.cssText="position:sticky;bottom:0";
 }
-function catalog(pos){
- const d=dialog("Добавить блок","wide","layout-template");
- const search=field(d,"Поиск блока","","search"),list=el(d,"");
- function filter(){
- list.replaceChildren();
- for(const [group,types] of Object.entries({"Задания и упражнения":[72,73,74,75,76,77,78,80,82,83],"Теория":[55,79,81,84,56,69,67,51,65,63,58,71,61,62,66],"Схемы и диаграммы":[64,46,47,54,48,49,50,59],"Практика":[57,60,52,70,68]})){
- const ids=types.filter(t=>(P[t][0]+" "+group).toLowerCase().includes(search.value.trim().toLowerCase()));if(!ids.length)continue;
- el(list,"",group,"h3");const grid=el(list,"tiles");
- for(const t of ids){
- const item=action(grid,null,P[t][0],()=>{d.close();$("aside").classList.remove("open");change(()=>{x=pos;m.blocks.splice(pos,0,L(t))});if(t===62)photo()});
- const sample=L(t);sample.pad=8;
- const thumb=el(null,"thumb",'<div class="site">'+(t===62?'<div style="font-size:48px;color:#0a6149;padding:70px">'+icon("image").replace('class="ic"','class="ic" style="width:160px;height:160px"')+'</div>':renderBlock(sample))+'</div>');thumb.inert=true;item.prepend(thumb);
- }
- }
- if(!list.children.length)el(list,"note","Блоки не найдены");
- }
- filter();search.oninput=filter;
+const groups8=[
+ ["Основные","layout-template",[69,56,62,51,58,85,79,66,86]],
+ ["Теория","book-open",[55,67,65,63,71,61,81,84,87,100]],
+ ["Схемы и диаграммы","route",[46,47,54,64,48,49,50,59,91,92,93]],
+ ["Задания","pencil",[72,52,73,75,80,74,77,83,98]],
+ ["Практика","list-checks",[57,68,60,78,95,96,97,76]],
+ ["Проверка знаний","badge-check",[89,70,88,90,94,82,99]]
+];
+let recentTypes=[];
+try{recentTypes=JSON.parse(localStorage.getItem("adeleRecent8")||"[]").filter(t=>lessonTypes.includes(t)&&t!==53&&t!==101)}catch{}
+function rememberType(t){
+ recentTypes=[t,...recentTypes.filter(k=>k!==t)].slice(0,9);
+ try{localStorage.setItem("adeleRecent8",JSON.stringify(recentTypes))}catch{}
 }
-function siteHTML(){return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+c(m.name)+'</title><style>'+$("#fonts").textContent+siteCSS+'body{margin:0}.board{max-width:1050px;margin:auto;min-height:min(135vw,1417.5px)}.board.land{max-width:1500px;min-width:1000px;min-height:clamp(562.5px,56.25vw,843.75px)}</style></head><body><main class="site board '+(m.land?'land':'')+'"><div hidden data-label>'+c(m.name)+'</div>'+m.blocks.map(b=>renderBlock(b)).join("")+'<div class="base"></div></main></body></html>'}
-function htmlDownload(){download(siteHTML(),m.name+".html","text/html")}
-async function direct(){
- const b=$("#holst");if(b.disabled)return;
- b.disabled=true;
+function catalog(pos,initial="Все"){
+ const d=dialog("Библиотека блоков","blockCatalog","layout-template");
+ const head=d.querySelector(".heading");
+ const box=el(head,"findBlock",icon("search"));
+ head.querySelector("button").before(box);
+ const search=el(box,"","","input");
+ search.type="search";search.placeholder="Поиск по всем блокам";search.ariaLabel="Поиск блока";
+ const body=el(d,"catalogBody"),filters=el(body,"blockFilters"),list=el(body,"blockResults");
+ const all=groups8.flatMap(g=>g[2]);
+ const special=[["Все","grid-2x2",all],["Избранное","star",favorites],["Недавние","clock",recentTypes]];
+ const categories=[...special,...groups8,["Новые","sparkles",newTypes.map((_,i)=>85+i)]];
+ let category=initial;
+ const options=el(filters,"","","select");options.ariaLabel="Категория блоков";
+ const buttons=[];
+ function choose(name){category=name;search.value="";filter();list.scrollTop=0}
+ for(const [name,ico,types] of categories){
+ const option=new Option(name+" · "+types.length,name);options.add(option);
+ if(name==="Основные"||name==="Новые")el(filters,"rule");
+ const button=action(filters,ico,name==="Все"?"Все блоки":name,()=>choose(name));
+ const badge=el(button,"amount",String(types.length),"small");
+ buttons.push({button,badge,name,types,option});
+ }
+ options.onchange=()=>choose(options.value);
+ const assets=action(filters,"image","Фигуры и иконки",()=>library(),"artLink");
+ const normalize=v=>v.trim().toLowerCase().replaceAll("ё","е").replace(/[-–]/g," ");
+ const keywords={62:"фото картинка фотография",56:"абзац описание",69:"название тема",51:"колонки",85:"записка",46:"ветви дерево",47:"алгоритм процесс стрелки",54:"ветвление да нет",50:"кольцевая график",49:"гистограмма график",58:"строки столбцы",71:"математика",61:"python программирование",89:"тест викторина",68:"домашка",59:"хронология таймлайн"};
+ function fit(){
+ for(const thumb of list.querySelectorAll(".thumb")){
+ const site=thumb.firstElementChild;
+ if(!site||!thumb.clientWidth)continue;
+ const scale=Math.min((thumb.clientWidth-16)/site.offsetWidth,(thumb.clientHeight-12)/Math.max(site.scrollHeight,1));
+ site.style.transform="translate(-50%,-50%) scale("+scale+")";
+ }
+ }
+ const observer=new ResizeObserver(()=>{if(!d.contains(list))observer.disconnect();else fit()});observer.observe(list);
+ d.addEventListener("close",()=>observer.disconnect(),{once:true});
+ function filter(preserve=false){
+ const scroll=preserve?list.scrollTop:0;
+ const query=normalize(search.value);
+ const selected=query?"Все":category;
+ list.replaceChildren();options.value=selected;
+ for(const {button,badge,name,types,option} of buttons){
+ button.classList.toggle("current",name===selected);button.ariaPressed=String(name===selected);
+ badge.textContent=types.length;option.textContent=name+" · "+types.length;
+ }
+ if(selected==="Избранное"){
+ el(list,"groupTitle","Избранное","h3");
+ showFavorites(list,search.value,pos,()=>filter(true));
+ }else{
+ if(query&&favorites.some(f=>f.label&&normalize(f.label).includes(query))){
+ el(list,"groupTitle","Мои блоки","h3");showFavorites(list,search.value,pos,()=>filter(true));
+ }
+ const sections=selected==="Все"?groups8:categories.filter(g=>g[0]===selected);
+ for(const [group,ico,types] of sections){
+ const ids=types.filter(t=>query.split(/\s+/).every(word=>normalize(P[t][0]+" "+group+" "+(keywords[t]||"")).includes(word)));
+ if(!ids.length)continue;
+ el(list,"groupTitle",c(group)+"<small>"+ids.length+"</small>","h3");
+ const grid=el(list,"tiles");
+ for(const t of ids){
+ const wrap=el(grid,"tileWrap");
+ const item=action(wrap,null,P[t][0],()=>{
+ rememberType(t);if(t===62){photoPicker(pos);return}
+ d.close();$("aside").classList.remove("open");change(()=>{x=pos;m.blocks.splice(pos,0,L(t))})
+ });
+ star(wrap,"type"+t,L(t),()=>filter(true));
+ const sample=L(t);sample.pad=8;
+ const thumb=el(null,"thumb",'<div class="site">'+(t===62?'<div style="color:#55749d;padding:60px">'+icon("image").replace('class="ic"','style="width:220px;height:220px;stroke:currentColor;fill:none;stroke-width:1.4"')+'</div>':renderBlock(sample))+'</div>');thumb.inert=true;item.prepend(thumb);
+ }
+ }
+ if(!list.children.length)el(list,"emptyLibrary",selected==="Недавние"?"Здесь появятся последние девять использованных блоков.":"Ничего не найдено. Попробуйте другое название.");
+ }
+ list.scrollTop=scroll;fit();
+ }
+ filter();search.oninput=()=>filter();
+ if(matchMedia("(min-width:761px)").matches)search.focus();
+}
+async function buildHTML(docs){
+ const sheets=[];
+ for(const doc of docs){
+ const sheet=el(null,"site board"+(doc.land?" land":"")+(doc.free?" free":""),'<div hidden data-label>'+c(doc.name)+'</div>'+doc.blocks.map(b=>renderBlock(b,false,doc)).join("")+'<div class="base"></div>',"main");
+ if(doc.free){
+ sheet.style.width=doc.canvas+"px";
+ const holder=el(document.body,"");holder.style.cssText="position:fixed;left:-50000px;top:0;visibility:hidden;width:"+doc.canvas+"px";holder.append(sheet);
  try{
- const name=m.name, {blob,warnings}=await convertBoard(siteHTML(),name,3,1460858034,".board");
- download(blob,name+".holst","application/zip");
- notice(warnings?"Пропущено изображений — "+warnings:"Доска .holst готова");
+ await document.fonts.ready;await Promise.all([...sheet.querySelectorAll("img")].map(im=>im.decode().catch(()=>{})));
+ const bottom=Math.max(...[...sheet.querySelectorAll("section")].map(s=>s.getBoundingClientRect().bottom-sheet.getBoundingClientRect().top));
+ sheet.style.height=Math.ceil(Math.max(doc.canvas*(doc.land?.5625:1.35),bottom+doc.canvas*.09+28))+"px";
+ }finally{holder.remove()}
+ }
+ sheets.push(sheet.outerHTML);
+ }
+ return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+c(docs.length===1?docs[0].name:"Доски")+'</title><style>'+$("#fonts").textContent+siteCSS+'body{margin:0;background:#ebebef}.board{max-width:1050px;margin:auto;min-height:min(135vw,1417.5px)}.board.land{max-width:1500px;min-width:1000px;min-height:clamp(562.5px,56.25vw,843.75px)}.board+.board{margin-top:60px}</style></head><body>'+sheets.join("")+'</body></html>';
+}
+function siteHTML(){return buildHTML([m])}
+function htmlDownload(){exportChoice("html")}
+function direct(){exportChoice("holst")}
+function exportChoice(ext){
+ remember();
+ if(pages.length===1)return output([m],ext,false);
+ const d=dialog("Скачать ."+ext,"","download");
+ const tools=el(d,"line"),list=el(d,"exportList");
+ const boxes=pages.map(({doc},i)=>{
+ const l=el(list,"","","label"),box=el(l,"","","input");box.type="checkbox";box.checked=true;
+ el(l,"",c(doc.name),"span");el(l,"",doc.land?"Горизонтальная":"Вертикальная","small");return box;
+ });
+ action(tools,null,"Все",()=>{boxes.forEach(b=>b.checked=true);refresh()},"soft");
+ action(tools,null,"Только текущая",()=>{boxes.forEach((b,i)=>b.checked=i===active);refresh()},"outline");
+ const chosen=()=>pages.filter((v,i)=>boxes[i].checked).map(p=>p.doc);
+ const go=sep=>{const docs=chosen();d.close();output(docs,ext,sep)};
+ const merged=action(d,"layers","Вместе в один файл",()=>go(false),"primary");
+ const separate=action(d,"download","По отдельности · ZIP",()=>go(true),"outline");
+ const note=el(d,"note");
+ function refresh(){
+ const n=chosen().length;
+ merged.disabled=!n;separate.hidden=n<2;
+ merged.ariaLabel=merged.title=merged.querySelector("span").textContent=n>1?"Вместе в один ."+ext:"Скачать ."+ext;
+ note.textContent=n>1?(ext==="holst"?"Каждая доска станет отдельным фреймом. ":"Доски будут расположены одна под другой. ")+"В ZIP каждая доска сохранится отдельным файлом.":n?"Выбрана одна доска.":"Выберите хотя бы одну доску.";
+ }
+ list.onchange=refresh;refresh();
+}
+async function output(docs,ext,separate){
+ const buttons=[$("#holst"),$("#htmlButton")];if(buttons[0].disabled)return;
+ buttons.forEach(b=>b.disabled=true);
+ const data=clone(docs),title=data.length>1?"Доски":data[0].name;
+ const safe=n=>n.replace(/[\\/:*?"<>|]/g,"_").trim()||"Доска";
+ let warnings=0;
+ async function build(group){
+ const html=await buildHTML(group);
+ if(ext==="html")return new Blob([html],{type:"text/html;charset=utf-8"});
+ const result=await convertBoard(html,group.length===1?group[0].name:title,3,1460858034,".board");
+ warnings+=result.warnings;return result.blob;
+ }
+ try{
+ notice("Сохраняю доски…");
+ if(separate){
+ const entries=[];
+ for(const doc of data){
+ const base=safe(doc.name);let num=1,file=base+"."+ext;
+ while(entries.some(([f])=>f.toLowerCase()===file.toLowerCase()))file=base+" ("+(++num)+")."+ext;
+ entries.push([file,new Uint8Array(await(await build([doc])).arrayBuffer())]);
+ }
+ download(pack(entries),"Доски.zip","application/zip");
+ }else{
+ const result=await build(data);download(result,safe(title)+"."+ext,result.type);
+ }
+ notice(warnings?"Пропущено изображений — "+warnings:"Сохранено досок — "+data.length);
  }catch(err){notice("Ошибка экспорта. "+err.message)}
- finally{b.disabled=false}
+ finally{buttons.forEach(b=>b.disabled=false)}
 }
 function project(){
  const d=dialog("Параметры доски","","book-open"),name=field(d,"Название файла",m.name);
@@ -1840,15 +2676,14 @@ function startPicture(horizontal){
  return '<svg class="demo" viewBox="0 0 320 204" aria-hidden="true">'+s+'</svg>';
 }
 function newBoard(){
- modal.close();$("aside").classList.remove("open");document.body.classList.add("starting");
- const resume=$("#resume");resume.hidden=!m;if(m)resume.innerHTML=icon("arrow-right")+"Продолжить · "+c(m.name);
+ remember();modal.close();$("aside").classList.remove("open");document.body.classList.add("starting");
+ const resume=$("#resume");resume.hidden=!m&&!closed.length;
+ if(!resume.hidden)resume.innerHTML=icon("arrow-right")+(m?"Продолжить · "+c(m.name):"Вернуть · "+c(closed.at(-1).doc.name));
 }
 function begin(land){
- if(m)checkpoint();
  const cover={...L(53),title:"",topic:"",subtitle:"",body:"",tag:land?"":"Теория + практика",accent:land?"#66be60":"#5bc955"};
- m={land,name:"Новая доска",blocks:[cover]};x=0;
- document.body.classList.remove("starting");
- render(true);resize(100);save();$("#scroll").scrollLeft=0;
+ let name="Новая доска",n=1;while(pages.some(p=>p.doc.name===name))name="Новая доска "+(++n);
+ openDocument({land,name,blocks:[cover]});
 }
 function theme(dark){
  document.body.classList.toggle("dark",dark);
@@ -1856,6 +2691,7 @@ function theme(dark){
  try{localStorage.setItem("adeleTheme",dark?"dark":"light")}catch{}
 }
 function init(){
+ setupTabs();
  $(".logo").innerHTML=brandLogo;
  let dark=true;try{dark=localStorage.getItem("adeleTheme")!=="light"}catch{}
  theme(dark);$("#theme").onclick=()=>theme(!document.body.classList.contains("dark"));
@@ -1864,14 +2700,14 @@ function init(){
  const tile=el($("#choices"),"",startPicture(land)+'<div class="line">'+name+icon("arrow-right")+'</div><small>'+(land?"Задания рядом, в несколько колонок":"Материалы урока один под другим")+'</small>',"button");
  tile.ariaLabel=name;tile.onclick=()=>begin(land);
  }
- $("#resume").onclick=()=>{document.body.classList.remove("starting");render();resize(100);save()};
+ $("#resume").onclick=()=>{if(!m&&closed.length){pages.push(closed.pop());active=0}activate(active,true)};
  newBoard();
 }
 const undo=btn($("#history"),"undo-2","Отменить",()=>step(past,future)),redo=btn($("#history"),"redo-2","Повторить",()=>step(future,past));
 const eye=action($("header"),"eye","Просмотр",()=>{
  const top=$("#scroll").scrollTop;preview=!preview;document.body.classList.toggle("preview",preview);eye.innerHTML=icon(preview?"arrow-left":"eye")+"<span>"+(preview?"В редактор":"Просмотр")+"</span>";eye.title=eye.ariaLabel=preview?"В редактор":"Просмотр";render();$("#scroll").scrollTop=top;
 },"outline");eye.id="eye";
-action($("header"),"file-code","HTML",htmlDownload,"outline");
+action($("header"),"file-code","HTML",htmlDownload,"outline").id="htmlButton";
 action($("header"),"download",".holst",direct,"primary").id="holst";
 bind("#insertPic","image","Изображение",addPic);
 function bind(id,ico,label,fn){const b=$(id);b.innerHTML=icon(ico)+label;b.onclick=fn}
@@ -1883,23 +2719,31 @@ action($("footer"),"file-plus","Новая доска",newBoard);
 action($("footer"),"settings","Параметры доски",project);
 action($("footer"),"circle-question-mark","Как редактировать",()=>{
  const d=dialog("Редактирование","","pencil");
- el(d,"","<p>Нажмите на текст на доске и начните печатать. Заголовок, подписи и отдельные числа меняются прямо на странице.</p><p>Чтобы добавить строку или настроить связи, выберите блок и нажмите «Данные». «Текст» позволяет вернуть очищенные поля.</p><p>Перетаскивайте блоки в структуре слева. Шапка всегда остаётся первой. Отмена действия — Ctrl+Z, скачивание .holst — Ctrl+S. Для редактирования изображения нажмите на него. Чтобы растянуть блок, потяните за боковую ручку или используйте ползунок «Ширина». Двойной щелчок по ручке растянет блок на всю доску. Кнопка «+ Блок» под выделенным блоком вставляет следующий.</p>");
+ el(d,"","<p>Кнопка «+» рядом с вкладками открывает новую доску. Двойной щелчок по вкладке меняет название. В меню «…» можно создать копию или вернуть закрытую вкладку.</p><p>В режиме «Свободно» тяните за любую часть блока. Щелчок по тексту включает ввод, Alt позволяет тянуть во время ввода. Тяните за углы для изменения размера и за круглую ручку для поворота. Двойной щелчок по ней сбрасывает угол. Используйте стрелки для точного перемещения, Shift увеличивает шаг. Кнопка сетки включает привязку. Шапка остаётся на месте.</p><p>Для переноса между досками используйте Ctrl+C и Ctrl+V вне текстовых полей или кнопку со слоями под блоком.</p><p>Нажмите на текст на доске и начните печатать. Заголовок, подписи и отдельные числа меняются прямо на странице.</p><p>Чтобы добавить строку или настроить связи, выберите блок и нажмите «Данные». «Текст» позволяет вернуть очищенные поля.</p><p>Перетаскивайте блоки в структуре слева. Шапка всегда остаётся первой. Отмена действия — Ctrl+Z, скачивание .holst — Ctrl+S. Для редактирования изображения нажмите на него. Чтобы растянуть блок, потяните за боковую ручку или используйте ползунок «Ширина». Двойной щелчок по ручке растянет блок на всю доску. Кнопка «+ Блок» под выделенным блоком вставляет следующий.</p>");
 });
 const z=$("#zoomTools");
-function resize(n){zoom=Math.max(50,Math.min(170,n));paper.style.width=zoom+"%";paper.style.maxWidth=(m.land?14.8:8.9)*zoom+"px";percent.textContent=zoom+"%"}
+function resize(n){
+ zoom=clamp(n,50,170);percent.textContent=zoom+"%";
+ if(m.free){paper.style.width=m.canvas+"px";paper.style.maxWidth="none";paper.style.minWidth="0";paper.style.zoom=zoom/100;paper.style.minHeight="0"}
+ else{paper.style.zoom="";paper.style.minWidth="";paper.style.width=zoom+"%";paper.style.maxWidth=(m.land?14.8:8.9)*zoom+"px"}
+ scheduleTools()
+}
 btn(z,"minus","Уменьшить",()=>resize(zoom-10));const percent=action(z,null,"100%",()=>resize(100));btn(z,"plus","Увеличить",()=>resize(zoom+10));
 $("#desk").addEventListener("pointerdown",()=>$("aside").classList.remove("open"));
 window.onkeydown=e=>{
- if(dragWidth||modal.open||document.body.classList.contains("starting"))return;
- if(e.key==="Escape"&&preview)eye.click();
+ if(e.target.matches("input,textarea,select")||dragBlock||dragWidth||modal.open||document.body.classList.contains("starting"))return;
+ if(e.key==="Escape"&&preview){eye.click();return}
  if(preview)return;
+ if(!e.ctrlKey&&!e.metaKey)freeKeys(e);
  if(e.ctrlKey||e.metaKey){
  if(e.code==="KeyS"){e.preventDefault();direct()}
  if(e.target.isContentEditable)return;
  if(e.code==="KeyZ"||e.code==="KeyY"){e.preventDefault();(e.shiftKey||e.code==="KeyY"?redo:undo).click()}
+ if(e.code==="KeyC"&&x){e.preventDefault();copyBlock()}
+ 
  if(e.code==="KeyD"&&x){e.preventDefault();duplicate()}
  }
 };
-new ResizeObserver(()=>{if(m&&paper.offsetWidth)paper.style.minHeight=m.land?Math.round(paper.offsetWidth*9/16)+"px":Math.round(paper.offsetWidth*1.35)+"px"}).observe(paper);
+new ResizeObserver(()=>{if(m&&!m.free&&paper.offsetWidth)paper.style.minHeight=m.land?Math.round(paper.offsetWidth*9/16)+"px":Math.round(paper.offsetWidth*1.35)+"px"}).observe(paper);
 loadDraft();init();
 </script></body></html>
