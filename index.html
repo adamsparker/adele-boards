@@ -699,6 +699,32 @@ button:hover .sampleSheet{transform:scale(1.035)}
  #desk #mapBox{bottom:68px}
 }
 
+.subjectFilter{display:flex;align-items:center;gap:7px;min-width:0;position:relative;background:var(--card);border-radius:10px;border:1px solid var(--tileBorder);height:40px;padding-inline:10px;color:inherit;cursor:pointer}
+.subjectFilter:focus-within,.subjectFilter:hover{border-color:var(--blue)}
+.subjectFilter.isSet{background:var(--selected);color:var(--blue)}
+.subjectFilter .ic{width:16px;height:16px;flex-shrink:0}
+.subjectFilter .ic:last-child{width:14px}
+.subjectFilter select{padding:0!important;margin:0;outline:0;appearance:none;border:0!important;font-size:13px;font-weight:700;width:auto;cursor:pointer;background:transparent!important;color:inherit;max-width:151px;text-overflow:ellipsis}
+.subjectFilter select option{background:var(--surface);color:var(--deep)}
+.dark .subjectFilter select option{color:#eee}
+.blockCatalog .heading .findBlock{min-width:0;max-width:320px;height:40px}
+.findBlock input{min-width:0}
+.blockCatalog .heading .subjectFilter select{position:absolute;inset:0;width:100%;height:100%;opacity:0;max-width:none}
+.subjectFilter .subjectText{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blockFilters .subjectOnly.current .ic{color:var(--blue)}
+.richTools .partButton{background:var(--selected);color:var(--blue);font-size:12px;padding:0 10px;gap:5px;font-weight:800}
+.partMenu{display:flex;position:fixed;z-index:1001;padding:6px;max-height:calc(100dvh - 16px);overflow:auto;flex-direction:column;min-width:205px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 24px #12162125}
+.partMenu[hidden]{display:none}
+.partMenu .partHint{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 10px 10px;color:var(--muted);font-size:12px}
+.partMenu button{gap:12px;width:100%;font-weight:650}
+.partMenu button:hover{background:var(--soft)}
+.partMenu button .ic{color:var(--blue);width:22px;height:20px}
+.partMenu button:last-child{border-top:1px solid var(--line);border-radius:0 0 7px 7px}
+.partMenu button:last-child .ic{color:var(--muted)}
+.subjectHelp{font-size:13px;color:var(--muted);line-height:1.5;padding:11px 14px;background:var(--soft);border-radius:10px;margin-bottom:12px}
+@media(max-width:850px){.subjectFilter .subjectText{max-width:121px}.blockCatalog .heading{gap:8px;padding:14px}.blockCatalog .heading b{font-size:15px}}
+@media(max-width:740px){.blockCatalog .heading .findBlock{width:auto;flex:1;order:4;max-width:none}.subjectFilter{order:5;max-width:50%;gap:5px}.blockCatalog .heading b{flex:1}.blockCatalog .heading:after{content:"";flex-basis:100%;height:0;order:3}.subjectFilter .ic:first-child{display:none}.blockFilters select{min-width:0}.subjectFilter .subjectText{font-size:12px}.blockCatalog .heading .findBlock input{font-size:12px}}
+
 #scroll:has(.moving){scroll-behavior:auto}
 @media(max-width:850px){.richTools{flex-wrap:wrap;width:100%;justify-content:center;max-height:124px}#dimensions .pickCount{padding:2px}#dimensions:has(.pickCount) button{padding:4px}}
 </style></head>
@@ -1632,6 +1658,83 @@ const siteCSS=`.site .eduCover{display:grid;gap:1.55em}
 .site.board.land:not(.free) section.b101{grid-column:span var(--artSpan)}
 .site.board section.b101 .symbolPic{width:100%;height:auto;aspect-ratio:1}
 
+.site .subjectContent{margin-top:1.15em;color:var(--ink2);line-height:1.4;overflow-wrap:anywhere}
+.site .subjectContent strong{display:block;font-weight:800}
+.site .subjectContent [data-k]{min-width:0}
+.site .subjectCard,.site .schoolBand,.site .flowPart{background:var(--tint);border-radius:var(--round);padding:1em}
+.site .subjectContent:is(.wordGrid,.cards,.elements,.compare){display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.8em}
+.site .subjectCard>div,.site .flowPart>div,.site .schoolBand>div>div{color:#283c37;margin-top:.32em}
+.site .subjectContent.morph,.site .subjectContent:is(.schoolSteps,.dates,.numbered,.fractions){display:grid;gap:.65em}
+.site .morph .subjectCard{display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:left;gap:1em}
+.site .morph .subjectCard>strong,.site .wordGrid .subjectCard>div,.site .numbered .schoolBand>div>div{font-size:1.36em;font-weight:550;line-height:1.65}
+.site .wordGrid .subjectCard{padding:0 0 .85em;overflow:hidden}
+.site .wordGrid .subjectCard strong{padding:.58em;background:var(--ink2);color:white}
+.site .wordGrid .subjectCard>div{padding-inline:.4em}
+.site .subjectContent .schoolBand{display:flex;align-items:center;gap:1.25em;text-align:left;padding:.8em 1.4em}
+.site .schoolBand>div{min-width:0;flex:1}
+.site .schoolBand .ordinal{font-size:2.5em;line-height:1;font-weight:800;color:var(--ink2);min-width:.85em;text-align:center}
+.site .numbered .schoolBand>div,.site .dates .schoolBand>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em .85em}
+.site .numbered .schoolBand>div>div,.site .dates .schoolBand>div>div{flex:1;margin:0}
+.site .dates .schoolBand strong{font-size:1.4em}
+.site .subjectContent:is(.spelling,.compareSpelling){display:grid;gap:1.25em;align-items:center;justify-content:center;line-height:1.1}
+.site .compareSpelling{grid-template-columns:repeat(2,minmax(0,1fr))}
+.site .spelling{grid-template-columns:minmax(0,1fr);font-size:1.32em}
+.site .wordGroup{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);column-gap:.38em;row-gap:.1em;align-items:center}
+.site .bigLetter{grid-area:1 / 2 / span var(--total) / 3;align-self:center;font-size:var(--glyph);line-height:1;color:var(--ink2);max-width:3.4em}
+.site .bigLetter strong{letter-spacing:-.05em}
+.site .wordGroup .half{color:#172d26;font-size:1.24em}
+.site .wordGroup .first{grid-column:1;text-align:right}
+.site .wordGroup .second{grid-column:3;text-align:left}
+.site .wordGroup [contenteditable]:empty{display:block;min-height:1.12em}
+.site .wordGroup [contenteditable]:empty:before,.site .tick [contenteditable]:empty:before{content:""!important}
+.site .wordGroup [contenteditable]:empty:hover,.site .tick [contenteditable]:empty:hover{outline:1px dashed #7ca6d4}
+.site .fractionRow{display:flex;align-items:center;gap:1.1em}
+.site .fraction{display:grid;font-size:1.3em;font-weight:800;min-width:2em}
+.site .fraction>div:first-child{border-bottom:2px solid currentColor}
+.site .segments{display:flex;flex:1;gap:1px;height:2.35em}
+.site .segments i{flex:1;background:var(--tint)}
+.site .segments i.filled{background:var(--accent)}
+.site .subjectContent:is(.bits,.axis,.scale,.chain,.formula){display:flex;align-items:center;justify-content:center}
+.site .axis .tick{flex:1;min-width:0}
+.site .axis .tickLabel{height:1.7em;font-size:1.1em}.site .axis .tickLabel strong{height:100%}
+.site .tick>i{display:block;height:1.1em;border-left:2px solid var(--ink2);margin:0 0 .2em 50%;position:relative}
+.site .axis .tick{position:relative}
+.site .axis .trackLine{position:absolute;left:0;right:0;top:2.35em;height:2px;background:var(--ink2)}
+.site .axis .trackHead{position:absolute;width:.52em;height:.52em;right:0;top:2.1em;transform:rotate(45deg);border:solid var(--ink2);border-width:2px 2px 0 0}
+.site .bits{gap:.22em}
+.site .bit{flex:1;min-width:0}
+.site .bit>div{border-radius:.32em;margin-top:.5em;padding:.35em 0;font-size:1.35em;font-weight:800;background:var(--tint)}
+.site .bit.high>div{color:white;background:var(--ink2)}
+.site .sumBits{margin-top:1em;font-weight:750}
+.site .truthRow{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.site .truthRow>*{padding:.6em;border:1px solid white;background:var(--tint);white-space:pre-wrap}
+.site .truthRow>strong{background:var(--ink2);color:white}
+.site .truthRow>[data-k]:first-child{word-spacing:1em}
+.site .elements .subjectCard{padding:1em .3em}
+.site .elements strong{font-size:1.6em}
+.site .flowPart{flex:1;min-width:0;padding:1.1em .55em}
+.site .flowSign{margin:0 .24em;font-size:1.36em;font-weight:800}
+.site .formula .flowPart strong{font-size:1.6em}
+.site .scalePoint{flex:1;min-width:0}
+.site .scalePoint strong{background:var(--ph);padding:.6em 0;color:white;margin-bottom:.3em;font-size:1.26em}
+.site .subjectContent.compass{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:.45em}
+.site .compassRose{grid-area:2/2;width:100%}
+.site .compassPoint{background:var(--tint);border-radius:.7em;padding:.6em}
+.site .compassPoint:nth-child(2){grid-area:1/2}
+.site .compassPoint:nth-child(3){grid-area:2/3}
+.site .compassPoint:nth-child(4){grid-area:3/2}
+.site .compassPoint:nth-child(5){grid-area:2/1}
+.site [data-k]:has([data-part]){line-height:1.85}
+.site :is(span,strong,b,em)[data-k]:has([data-part]){display:inline-block}
+.site [data-part]{display:inline;vertical-align:baseline;line-height:2.08;box-sizing:content-box;padding-top:.45em;background-position:center .05em;background-size:100% .43em;background-repeat:no-repeat;white-space:nowrap;position:relative}
+.site [data-part="ending"]{padding:.02em .08em;border:.065em solid currentColor;line-height:1.05;margin:0 .04em}
+.site [data-part="stem"]{padding:0 0 .11em;background-position:center bottom;background-size:100% .3em}
+.site .subjectContent .wordGroup [data-k]{overflow-wrap:anywhere}
+.site [data-part="root"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMzgiIHZpZXdCb3g9IjAgMCAxMDAgMzgiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0zIDMyIFE1MCAtMTkgOTcgMzIiIHN0cm9rZT0iIzEyMzcyYyIgc3Ryb2tlLXdpZHRoPSIyIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==")}
+.site [data-part="prefix"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMzgiIHZpZXdCb3g9IjAgMCAxMDAgMzgiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0yIDcgSDk1IFYzMiIgc3Ryb2tlPSIjMTIzNzJjIiBzdHJva2Utd2lkdGg9IjIiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+")}
+.site [data-part="suffix"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMzgiIHZpZXdCb3g9IjAgMCAxMDAgMzgiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik00IDMzIDUwIDUgOTYgMzMiIHN0cm9rZT0iIzEyMzcyYyIgc3Ryb2tlLXdpZHRoPSIyIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==")}
+.site [data-part="stem"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMzgiIHZpZXdCb3g9IjAgMCAxMDAgMzgiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0zIDMgVjMwIEg5NyBWMyIgc3Ryb2tlPSIjMTIzNzJjIiBzdHJva2Utd2lkdGg9IjIiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+")}
+
 .site [data-k] :is(ul,ol){margin:.35em 0;padding-left:1.6em;text-align:left}
 .site [data-k] a{color:inherit;text-decoration:underline}
 .site [data-k] :is(sup,sub){font-size:.72em}
@@ -1736,6 +1839,121 @@ const figures={
 };
 const symbols=Object.fromEntries(`book-open Книга|pencil Карандаш|backpack Рюкзак|badge-check Проверено|flag Флаг|clock Время|calendar-days Календарь|list-checks Задачи|circle-question-mark Вопрос|info Информация|star Звезда|sparkles Искры|check Галочка|x Крестик|plus Плюс|minus Минус|arrow-up Вверх|arrow-down Вниз|arrow-right Вправо|arrow-left Влево|arrow-up-right Диагональ|route Маршрут|compass Компас|map-pin Метка|mountain Горы|tent-tree Палатка|sun Солнце|moon Луна|cloud-upload Облако|binoculars Бинокль|house Дом|palette Палитра|eye Глаз|image Картина|camera Камера|monitor Компьютер|smartphone Телефон|tablet Планшет|file-code Код|file-braces Данные|settings Настройки|folder-open Папка|link Ссылка|mail Почта|send Отправить|messages-square Диалог|quote Цитата|table-2 Таблица|package Куб|layers Слои|search Поиск|tag Ярлык|newspaper Газета|shield-ellipsis Защита`.split("|").map(pair=>{const [key,label]=pair.split(" ");return [label,key]}));
 lessonType("Фигура или иконка","","",null,{asset:"Круг",artSize:64,outline:false,span:1,blockWidth:23,pad:0,accent:"#3779c4"});
+// Материалы по предметам. Номера существующих шаблонов не меняются.
+const school=new Map(),templates=new Map();
+function subject(name,symbol){
+ const ids=[];school.set(name,[name,symbol,ids]);
+ return function(type,label,title,description,pairs,labels=["Понятие","Пояснение"],options={}){
+  const id=P.length;
+  lessonType(label,title,description,pairs,{span:3,pad:24,cols:2,...options},labels);
+  templates.set(id,{type,subject:name,symbol});ids.push(id)
+ }
+}
+const russian=subject("Русский язык","type");
+russian("morph","Морфемный разбор","Разбор слова по составу","Разберите слова и назовите каждую часть.","[prefix:под][root:снеж][suffix:ник][ending:и]|Во множественном числе;[root:берёз][suffix:оньк][ending:а]|Ласковое название дерева;[prefix:пере][root:лёт][ending:ы]|От слова «лететь»",["Слово","Комментарий"]);
+russian("wordGrid","Части слова","Как обозначать морфемы?","","Приставка|[prefix:пере]летать;Корень|[prefix:рас][root:свет], [root:день]ки;Суффикс|берёз[suffix:оньк]а;Окончание|золот[ending:ая] рыбк[ending:а]",["Часть слова","Примеры"]);
+russian("numbered","Орфограммы в слове","Где находится орфограмма?","","В приставке|[prefix:под]писать;В корне|[root:рос]а, [root:пруд];В суффиксе|рот[suffix:ик];В окончании|на горк[ending:е], в син[ending:ем] неб[ending:е]",["Где искать","Пример"]);
+russian("compareSpelling","Непроизносимые согласные","Где пишется буква Т?","Подберите проверочные слова.","чес|ный;извес|ный;мес|ный;счас|ливый;прелес|ный;ус|ный;вку|ый;ужа|ый;прекра|ый;опа|ый",["Слева","Справа"],{root:"Т",root2:"СН",cutAt:6,span:5});
+russian("spelling","Общая часть слова","Слова с суффиксом -ик-","","дом|;стол|;нос|;рот|;кот|",["До общей части","После общей части"],{root:"ик"});
+russian("wordGrid","Приставки и суффиксы","Как образовались слова?","","Лес|[root:лес][suffix:ник];Город|[prefix:при][root:город];Вода|[prefix:под][root:вод][suffix:н][ending:ый];Снег|[root:снеж][suffix:ок]",["Исходное слово","Производное слово"]);
+russian("cards","Проверочное слово","Безударные гласные","Поставьте ударение и проверьте гласную.","вода|во́ды;трава|тра́вы;леса|лес;лиса|ли́сы",["Слово","Проверка"]);
+const math=subject("Математика","grid-2x2");
+math("fractions","Полоски дробей","Сравните дроби","На какой полоске закрашена большая доля?","1|2;2|3;3|4;5|8",["Числитель","Знаменатель"]);
+math("axis","Числовая прямая","Отметьте точки","Назовите координаты отмеченных точек.","−3|;−2|A;−1|;0|O;1|;2|B;3|",["Деление","Метка"],{span:4});
+math("steps","Решение уравнения","Найдите значение x","","3x + 5 = 20|Вычтем 5 из обеих частей;3x = 15|Разделим обе части на 3;x = 5|Проверка  3 · 5 + 5 = 20",["Выражение","Действие"]);
+math("compare","Формулы фигур","Прямоугольник","Стороны a = 6 см и b = 4 см.","Площадь|S = a · b = 24 см²;Периметр|P = 2(a + b) = 20 см",["Величина","Формула"]);
+const csSubject=subject("Информатика","file-code");
+csSubject("truth","Таблица истинности","Конъюнкция","Результат равен 1, если оба аргумента равны 1.","0 0|0;0 1|0;1 0|0;1 1|1",["Входы A и B","Результат"],{root:"A ∧ B"});
+csSubject("bits","Двоичные разряды","Из двоичной системы в десятичную","Сложите веса разрядов с единицами.","128|0;64|0;32|0;16|1;8|0;4|1;2|1;1|0",["Вес разряда","Бит"],{span:4});
+csSubject("steps","Трассировка алгоритма","Как меняется сумма?","Начальное значение s = 0.","i = 1|s = 0 + 1 = 1;i = 2|s = 1 + 2 = 3;i = 3|s = 3 + 3 = 6",["Итерация","Значение переменной"]);
+const english=subject("Английский язык","book-open");
+english("cards","Словарные карточки","Around town","Назовите места в городе.","library|библиотека;museum|музей;station|станция;square|площадь",["Слово","Перевод"]);
+english("triple","Неправильные глаголы","Irregular verbs","","go|went / gone;write|wrote / written;see|saw / seen;take|took / taken",["Infinitive","Past Simple / Past Participle"]);
+english("compare","Времена глагола","Present Simple и Continuous","","Обычно|I read every evening.;Сейчас|I am reading now.",["Когда","Предложение"]);
+const physics=subject("Физика","compass");
+physics("steps","Физическая задача","Равномерное движение","Какой путь пройдёт велосипедист за две минуты?","Дано|v = 5 м/с, t = 2 мин;Перевод в СИ|t = 120 с;Формула|s = v · t;Расчёт|5 · 120 = 600 м",["Этап","Запись"]);
+physics("compare","Закон Ома","Участок цепи","I = U / R","Напряжение|U = 12 В;Сопротивление|R = 4 Ом;Сила тока|I = 3 А",["Величина","Значение"]);
+physics("cards","Величины и единицы","Единицы СИ","","Сила F|ньютон · Н;Давление p|паскаль · Па;Работа A|джоуль · Дж;Мощность P|ватт · Вт",["Величина","Единица"]);
+const chemistry=subject("Химия","grid-2x2");
+chemistry("elements","Карточки элементов","Химические элементы","Число перед символом обозначает порядковый номер элемента.","1 H|Водород;6 C|Углерод;8 O|Кислород;26 Fe|Железо",["Номер и символ","Название"],{cols:4});
+chemistry("formula","Уравнение реакции","Образование воды","Проверьте число атомов каждого элемента.","2H₂|Водород;O₂|Кислород;2H₂O|Вода",["Формула","Вещество"]);
+chemistry("scale","Шкала pH","Кислотность растворов","Сравните значения при 25 °C.","2|Кислая среда;7|Нейтральная среда;12|Щелочная среда",["Значение pH","Характер среды"]);
+const bio=subject("Биология","layers");
+bio("chain","Цепь питания","Связи в экосистеме","Куда передаётся энергия?","Трава|Растение;Кузнечик|Травоядное;Лягушка|Хищник;Уж|Хищник",["Организм","Роль"]);
+bio("cards","Строение клетки","Органоиды и функции","","Ядро|Хранит наследственную информацию;Рибосома|Синтезирует белки;Митохондрия|Участвует в синтезе АТФ;Хлоропласт|Обеспечивает фотосинтез",["Органоид","Функция"]);
+bio("steps","Жизненный цикл","Развитие бабочки","","Яйцо|Развитие зародыша;Гусеница|Питание и рост;Куколка|Перестройка организма;Имаго|Взрослая бабочка",["Стадия","Что происходит"]);
+const historySubject=subject("История","clock");
+historySubject("dates","Даты и события","Освоение космоса","","1957|Первый искусственный спутник Земли;1961|Первый полёт человека в космос;1965|Первый выход человека в открытый космос;1969|Первая высадка людей на Луну",["Дата","Событие"]);
+historySubject("steps","Исторический источник","Анализ документа","","Автор|Кто создал документ?;Время|Когда он появился?;Цель|Кому он адресован?;Вывод|Какие сведения можно проверить?",["Критерий","Вопрос"]);
+historySubject("compare","Реформа и последствия","Отмена крепостного права","Россия, 1861 год","До реформы|Личная зависимость крестьян от помещика;После реформы|Крестьяне получили личную свободу",["Период","Изменения"]);
+const geo=subject("География","compass");
+geo("compass","Стороны горизонта","Ориентирование","Что находится к западу от школы?","С|Парк;В|Река;Ю|Стадион;З|Музей",["Направление","Объект"]);
+geo("steps","Масштаб карты","Определите расстояние","","Масштаб|1 : 100 000;На карте|4 см;На местности|4 · 100 000 см = 4 км",["Условие","Значение"]);
+geo("cards","Климатические пояса","Климат Земли","","Экваториальный|Жарко и влажно круглый год;Умеренный|Заметная смена сезонов;Арктический|Холодная зима и короткое лето",["Пояс","Признаки"]);
+const lit=subject("Литература","book-open");
+lit("steps","Анализ произведения","План анализа","","Тема|О чём произведение?;Конфликт|Какие силы сталкиваются?;Композиция|Как построено повествование?;Идея|К какому выводу приходит читатель?",["Понятие","Вопрос"]);
+lit("cards","Средства выразительности","Художественная речь","","Эпитет|Золотая осень;Сравнение|Снег как пух;Олицетворение|Ветер шепчет;Метафора|Океан огней",["Приём","Пример"]);
+lit("chain","Сюжетная линия","Развитие действия","","Завязка|С чего всё началось?;Кульминация|Где напряжение сильнее всего?;Развязка|Чем закончился конфликт?",["Этап","Событие"]);
+const civics=subject("Обществознание","layers");
+civics("compare","Права и обязанности","Школьная жизнь","","Право|Получать образование;Обязанность|Соблюдать правила внутреннего распорядка",["Категория","Пример"]);
+civics("cards","Сферы общества","Общество как система","","Экономическая|Производство и обмен;Социальная|Отношения между группами;Политическая|Власть и государство;Духовная|Наука, образование и искусство",["Сфера","Пример"]);
+civics("steps","Семейный бюджет","План на месяц","","Доходы|80 000 ₽;Расходы|65 000 ₽;Остаток|15 000 ₽",["Статья","Сумма"]);
+let subjectFilter="";
+try{const remembered=localStorage.getItem("adeleCanvasSubject");if(school.has(remembered))subjectFilter=remembered}catch{}
+
+const partNames={prefix:"Приставка",root:"Корень",suffix:"Суффикс",ending:"Окончание",stem:"Основа"};
+function partTag(kind){
+ const span=document.createElement("span");span.setAttribute("data-part",kind);span.title=partNames[kind];return span
+}
+function seedParts(b){
+ if(!templates.has(b.t))return b;
+ b.rows.forEach((pair,i)=>pair.forEach((v,j)=>{
+ if(!v.includes("["))return;
+ const holder=document.createElement("div");let cursor=0;
+ for(const hit of v.matchAll(/\[(prefix|root|suffix|ending|stem):([^\]]+)\]/g)){
+ holder.append(v.slice(cursor,hit.index));const part=partTag(hit[1]);part.textContent=hit[2];holder.append(part);cursor=hit.index+hit[0].length
+ }
+ holder.append(v.slice(cursor));pair[j]=holder.textContent;
+ b.rich[i+"."+j]={plain:holder.textContent,html:holder.innerHTML,align:"",line:""}
+ }));
+ return b
+}
+function schoolMarkup(b,B,u,row,f){
+ const type=templates.get(b.t).type,rows=b.rows;
+ const card=(i)=>row(i,0,"strong")+row(i,1);
+ const wrap=html=>'<div class="subjectContent '+(type==="steps"?"schoolSteps":type)+'">'+html+'</div>';
+ const make=(fn)=>wrap(rows.map((pair,i)=>fn(i,pair)).join(""));
+ const head=B+u("body");
+ const digits=s=>Number(s.trim().replace(",","."));
+ const group=(id,start,end)=>{
+ const val=b[id],n=end-start,size=clamp((1.1*n+.4)/Math.max(1,Array.from(val).length*.65),1.15,7);
+ return '<div class="wordGroup" style="--total:'+n+';--glyph:'+size+'em"><div class="bigLetter">'+f(id,val,"Общая часть","strong","")+'</div>'+rows.slice(start,end).map((_,j)=>'<div class="half first" style="grid-row:'+(j+1)+'">'+row(start+j,0)+'</div><div class="half second" style="grid-row:'+(j+1)+'">'+row(start+j,1)+'</div>').join("")+'</div>'
+ };
+ if(type==="spelling"||type==="compareSpelling"){
+ const cut=type==="compareSpelling"&&rows.length>1?clamp(Math.round(b.cutAt),1,rows.length-1):rows.length;
+ return head+wrap(group("root",0,cut)+(cut<rows.length?group("root2",cut,rows.length):""))
+ }
+ if(type==="numbered"||type==="steps"||type==="dates")return head+make(i=>'<div class="schoolBand">'+(type==="dates"?"":'<b class="ordinal">'+(i+1)+'</b>')+'<div>'+card(i)+'</div></div>');
+ if(type==="morph"||type==="wordGrid"||type==="cards"||type==="compare")return head+make(i=>'<div class="subjectCard">'+card(i)+'</div>');
+ if(type==="fractions")return head+make((i,pair)=>{
+ const a=digits(pair[0]),b=digits(pair[1]),ok=Number.isInteger(b)&&b>0&&b<=100&&Number.isInteger(a)&&a>=0&&a<=b;
+ return '<div class="fractionRow"><div class="fraction">'+row(i,0)+row(i,1)+'</div>'+(ok?'<div class="segments">'+Array.from({length:b},(_,j)=>'<i'+(j<a?' class="filled"':'')+'></i>').join("")+'</div>':'<small>Нужна дробь от 0 до 1 со знаменателем до 100</small>')+'</div>'
+ });
+ if(type==="axis")return head+make(i=>'<div class="tick"><div class="tickLabel">'+row(i,1,"strong")+'</div><i></i><span class="trackLine"></span>'+(i===rows.length-1?'<span class="trackHead"></span>':"")+''+row(i,0)+'</div>');
+ if(type==="bits"){
+ const valid=rows.every(([w,n])=>w.trim()&&Number.isFinite(digits(w))&&/^[01]$/.test(n.trim()));
+ const sum=valid?rows.reduce((v,[w,n])=>v+digits(w)*digits(n),0):0;
+ return head+make((i,p)=>'<div class="bit'+(p[1].trim()==="1"?" high":"")+'">'+card(i)+'</div>')+'<div class="sumBits">'+(valid?'Сумма весов · '+sum:'Укажите веса и биты 0 или 1')+'</div>'
+ }
+ if(type==="truth")return head+wrap('<div class="truthRow"><strong>A B</strong>'+u("root","strong")+'</div>'+rows.map((p,i)=>'<div class="truthRow">'+row(i,0)+row(i,1)+'</div>').join(""));
+ if(type==="triple")return head+wrap('<div class="truthRow"><strong>Infinitive</strong><strong>Past Simple / Past Participle</strong></div>'+rows.map((p,i)=>'<div class="truthRow">'+row(i,0)+row(i,1)+'</div>').join(""));
+ if(type==="elements")return head+make(i=>'<div class="subjectCard">'+card(i)+'</div>');
+ if(type==="chain"||type==="formula")return head+make((i,p)=>(i?'<div class="flowSign">'+(type==="formula"&&i<rows.length-1?"+":"→")+'</div>':"")+'<div class="flowPart">'+card(i)+'</div>');
+ if(type==="scale")return head+make((i,p)=>'<div class="scalePoint" style="--ph:'+(!p[0].trim()||!Number.isFinite(digits(p[0]))?"#767c84":digits(p[0])<7?"#ba4a35":digits(p[0])>7?"#2368b6":"#147854")+'">'+card(i)+'</div>');
+ if(type==="compass")return head+wrap('<svg class="compassRose" viewBox="0 0 100 100" fill="none" stroke="'+b.accent+'" stroke-width="2"><circle cx="50" cy="50" r="37"/><path d="M50 4 57 43 96 50 57 57 50 96 43 57 4 50 43 43Z"/><path d="M50 4 57 43 50 50 43 43Z" fill="'+b.accent+'"/></svg>'+rows.map((_,i)=>'<div class="compassPoint">'+card(i)+'</div>').join(""));
+ return head
+}
+
 function symbolSVG(name,color,outline=false){
  if(Object.hasOwn(symbols,name))return icon(symbols[name]).replace('class="ic"','class="symbolPic" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"');
  return '<svg class="symbolPic" viewBox="0 0 100 100" fill="'+(outline?"none":color)+'" stroke="'+(outline?color:"none")+'" stroke-linejoin="round" stroke-width="3">'+(Object.hasOwn(figures,name)?figures[name]:figures["Круг"])+'</svg>';
@@ -1803,7 +2021,7 @@ function showFavorites(list,query,pos,refresh){
  }
  if(!grid.children.length)el(list,"note",favorites.length?"Блоки не найдены":"Нажмите звезду на карточке в каталоге или под заполненным блоком.");
 }
-const L=t=>({t,group:"",inkPath:"",inkW:0,inkH:0,locked:false,fixedH:0,imageH:0,rich:{},angle:0,px:-1,py:-1,pw:0,bg:"#ffffff",radius:16,cols:2,zoom:100,blockWidth:84,span:t===53?2:[46,47,54,64,66,69].includes(t)?6:[48,49,50,51,52,58,61,62,65,68,75,77,81].includes(t)?3:2,space:0,...P[t][2],...(_e[t]?{rows:_e[t][2].split(";").map(s=>s.split("|"))}:{})});
+const L=t=>seedParts({t,group:"",inkPath:"",inkW:0,inkH:0,locked:false,fixedH:0,imageH:0,rich:{},angle:0,px:-1,py:-1,pw:0,bg:"#ffffff",radius:16,cols:2,zoom:100,blockWidth:84,span:t===53?2:[46,47,54,64,66,69].includes(t)?6:[48,49,50,51,52,58,61,62,65,68,75,77,81].includes(t)?3:2,space:0,...P[t][2],...(_e[t]?{rows:_e[t][2].split(";").map(s=>s.split("|"))}:{})});
 function assetSize(b){return m.free&&b.pw?b.pw:b.artSize||64}
 function artSpan(px){return Math.min(12,Math.max(1,Math.ceil((px+10)/71)))}
 function renderBlock(b,edit=false,doc=m){
@@ -1818,6 +2036,7 @@ function renderBlock(b,edit=false,doc=m){
  html='<div class="ribbon">'+brandLogo+'</div>'+(doc.land?title("title","Тема занятия","topicCard"):title("topic","Тема урока","topic")+u("tag","div","badge")+"<h2>"+title("title","Название")+title("subtitle","урока")+"</h2>"+f("body",b.body,"Краткое описание","p"));
  }
  else if(t===101){html=b.inkPath?'<svg class="symbolPic" viewBox="0 0 '+b.inkW+' '+b.inkH+'"><polyline points="'+c(b.inkPath)+'" stroke="'+b.accent+'" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':symbolSVG(b.asset,b.accent,b.outline);if(doc.free&&b.fixedH)html=html.replace("<svg ",'<svg preserveAspectRatio="none" style="height:'+b.fixedH+'px;aspect-ratio:auto" ')}
+ else if(templates.has(t))html=schoolMarkup(b,B,u,row,f);
  else if(t>=85)html=lessonExtra(b,row,u,B);
  else if(t>=72)html+=extraContent(t,r,row);
  else if(t===55)html='<div class="definition">'+u("title","strong")+u("body","div")+'</div>';
@@ -1983,7 +2202,7 @@ async function convertBoard(html,title,S,author,selector){
  async function visit(e,par,root=false){
  const cs=style(e),r=e.getBoundingClientRect();
  if(cs.display==="none"||cs.visibility==="hidden"||+cs.opacity===0||e.matches("script,style,iframe,noscript,.tabl,[data-label]"))return;
- if(e.matches("[data-rich]")&&r.width>0&&r.height>0){
+ if(e.matches("[data-rich],.subjectContent:is(.spelling,.compareSpelling,.axis)")&&r.width>0&&r.height>0){
  await rotated(e,par,r,0);return
  }
  if(e.matches(".free section[data-angle]")&&+e.dataset.angle){
@@ -2047,10 +2266,10 @@ function holstMenu(){
  }
 }
 const $=q=>document.querySelector(q),paper=$("#paper"),modal=$("dialog"),layers=$("#layers"),bar=$("#bar");
-const labels={brand:"Название школы",topic:"Тема справа",tag:"Метка",title:"Заголовок",subtitle:"Вторая строка",body:"Описание",root:"Главный элемент",code:"Код",formula:"Формула",edges:"Связи по номерам, например 1-2, 2-3"};
+const labels={brand:"Название школы",topic:"Тема справа",tag:"Метка",title:"Заголовок",subtitle:"Вторая строка",body:"Описание",root:"Главный элемент",root2:"Вторая общая часть",code:"Код",formula:"Формула",edges:"Связи по номерам, например 1-2, 2-3"};
 const icons={46:"layers",47:"route",48:"route",49:"rows-3",50:"clock",51:"grid-2x2",52:"list-checks",53:"layout-template",54:"route",55:"book-open",56:"text-align-start",57:"pencil",58:"table-2",59:"clock",60:"list",61:"file-code",62:"image",63:"tag",64:"layers",65:"columns-2",66:"minus",67:"info",68:"house",69:"type",70:"circle-question-mark",71:"file-braces"};
 modal.onclose=()=>{if(!modal.open)modal.replaceChildren()};
-Object.assign(icons,{72:"pencil",73:"text-align-start",74:"clock",75:"columns-2",76:"info",77:"columns-2",78:"list-checks",79:"book-open",80:"pencil",81:"book-open",82:"list",83:"layout-template",84:"type"});icons[101]="grid-2x2";newTypes.forEach((v,i)=>icons[85+i]=v[4]);const storage="adele.canvas.1";
+Object.assign(icons,{72:"pencil",73:"text-align-start",74:"clock",75:"columns-2",76:"info",77:"columns-2",78:"list-checks",79:"book-open",80:"pencil",81:"book-open",82:"list",83:"layout-template",84:"type"});icons[101]="grid-2x2";for(const [id,meta] of templates)icons[id]=meta.symbol;newTypes.forEach((v,i)=>icons[85+i]=v[4]);const storage="adele.canvas.1";
 let m=null,x=0,zoom=100,past=[],future=[],preview=false,delay;
 const current=()=>m.blocks[x];
 function notice(msg){clearTimeout(delay);$("#pop").textContent=msg;$("#pop").hidden=false;delay=setTimeout(()=>$("#pop").hidden=true,2500)}
@@ -3009,6 +3228,7 @@ function cleanRich(html){
  if(!["b","strong","i","em","u","s","strike","sup","sub","br","span","div","p","ul","ol","li","a","mark","code"].includes(tag))tag="span";
  if(tag==="p")tag="div";
  const target=document.createElement(tag),s=n.style;
+ if(tag==="span"&&Object.hasOwn(partNames,n.dataset?.part)){target.dataset.part=n.dataset.part;target.title=partNames[n.dataset.part]}
  if(tag==="a"){
  const href=safeLink(n.getAttribute("href"));
  if(href){target.href=href;target.target="_blank";target.rel="noopener noreferrer"}
@@ -3048,6 +3268,7 @@ const editorStrip=el(null,"tools richTools");
 $("nav").prepend(editorStrip);editorStrip.hidden=true;
 let textNode=null,savedRange=null,formatting=false;
 function endText(){
+ hideParts();
  textNode=null;savedRange=null;editorStrip.hidden=true;$("nav").classList.remove("writing");
 }
 function editText(node){
@@ -3111,7 +3332,142 @@ function formatText(command,value){
  node.dispatchEvent(new Event("input",{bubbles:true}));
  editing=false;refreshFormats();scheduleTools()
 }
+const partMenu=el(document.body,"partMenu");
+partMenu.hidden=true;
+const partIcons={prefix:"M2 7h20v7",root:"M2 15Q12 1 22 15",suffix:"M2 15 12 6l10 9",ending:"M5 5h14v14H5Z",stem:"M2 12v5h20v-5",stress:"M12 5l4-3M5 21l6-12h2l6 12M8 16h8",remove:"M5 5l14 14m0-14L5 19"};
+let partButton;
+function hideParts(){
+ partMenu.hidden=true;partButton?.setAttribute("aria-expanded","false")
+}
+function showParts(){
+ if(!partMenu.hidden){hideParts();return}
+ if(!textNode)return;
+ const box=partButton.getBoundingClientRect();
+ partMenu.hidden=false;partButton.setAttribute("aria-expanded","true");
+ refreshFormats();
+ const range=savedRange;
+ const selectionText=range?.toString().trim()||"";
+ partMenu.querySelector(".partHint").textContent=selectionText?"«"+selectionText.slice(0,19)+(selectionText.length>19?"…":"")+"»":"Выделите буквы в слове";
+ const w=partMenu.offsetWidth,h=partMenu.offsetHeight;
+ let left=clamp(box.left,6,innerWidth-w-6),top=clamp(box.bottom+8,6,innerHeight-h-6);
+ if(range&&textNode.contains(range.commonAncestorContainer)){
+ const rect=range.getBoundingClientRect();
+ if(left<rect.right+9&&left+w>rect.left-9&&top<rect.bottom+9&&top+h>rect.top-9){
+ if(rect.right+w+20<=innerWidth)left=rect.right+12;
+ else if(rect.left>=w+20)left=rect.left-w-12;
+ else if(rect.bottom+h+20<innerHeight)top=rect.bottom+12;
+ else if(rect.top>h+20)top=rect.top-h-12;
+ }
+ }
+ partMenu.style.left=left+"px";partMenu.style.top=top+"px";
+}
+function partPosition(parent,node,offset){
+ const rg=document.createRange();rg.selectNodeContents(parent);rg.setEnd(node,offset);return rg.toString().length
+}
+function locateLetters(parent,a,b){
+ const walk=document.createTreeWalker(parent,NodeFilter.SHOW_TEXT),range=document.createRange();
+ let before=0,n,started=false;
+ while(n=walk.nextNode()){
+ const to=before+n.length;
+ if(!started&&a<to){range.setStart(n,Math.max(0,a-before));started=true}
+ if(started&&b<=to){range.setEnd(n,b-before);return range}
+ before=to
+ }
+}
+function markLetters(kind){
+ hideParts();
+ if(!restoreSelection())return;
+ const field=textNode,selection=window.getSelection();
+ if(!selection.rangeCount)return;
+ let range=selection.getRangeAt(0);
+ if(!field.contains(range.commonAncestorContainer))return;
+ if(kind==="stress"){
+ const picked=range.toString().trim();
+ if(!/^[аеёиоуыэюяaeiou]\u0301?$/iu.test(picked)){notice("Для ударения выделите одну гласную.");return}
+ const offset=partPosition(field,range.startContainer,range.startOffset)+range.toString().indexOf(picked);
+ const letter=locateLetters(field,offset,offset+1);
+ if(!letter)return;
+ const node=letter.startContainer,i=letter.startOffset+1;
+ checkpoint();
+ if(node.data[i]==="\u0301")node.deleteData(i,1);else node.insertData(i,"\u0301");
+ letter.setEnd(node,node.data[i]==="\u0301"?i+1:i);
+ commitMark(field,letter,selection);return
+ }
+ if(range.collapsed){
+ const activePart=(range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer).closest("[data-part]");
+ if(activePart&&field.contains(activePart))range.selectNodeContents(activePart);
+ else{notice("Сначала выделите нужные буквы в слове.");return}
+ }
+ let a=partPosition(field,range.startContainer,range.startOffset),b=partPosition(field,range.endContainer,range.endOffset);
+ const pickedText=range.toString(),trimmed=pickedText.trim();
+ if(!trimmed||kind!=="remove"&&/\s/.test(trimmed)){notice("Выделите часть одного слова.");return}
+ a+=pickedText.length-pickedText.trimStart().length;b-=pickedText.length-pickedText.trimEnd().length;
+ const erase=[...field.querySelectorAll("[data-part]")].filter(n=>{
+ const start=partPosition(field,n,0),end=start+n.textContent.length;
+ if(a>=end||b<=start)return false;
+ if(kind==="remove"&&n.dataset.part==="stem"&&(a>start||b<end)){
+ const inner=[...n.querySelectorAll("[data-part]")];
+ if(inner.some(el=>{const left=partPosition(field,el,0);return left<b&&left+el.textContent.length>a}))return false;
+ }
+ return kind==="remove"||(n.dataset.part==="stem")===(kind==="stem")
+ });
+ if(kind==="remove"&&!erase.length){notice("В выделенном тексте нет знаков разбора.");return}
+ checkpoint();
+ for(const n of erase)n.replaceWith(...n.childNodes);
+ field.normalize();range=locateLetters(field,a,b);
+ if(!range)return;
+ if(kind!=="remove"){
+ const span=partTag(kind);
+ span.append(range.extractContents());range.insertNode(span);range.selectNodeContents(span)
+ }
+ for(const n of [...field.querySelectorAll("[data-part]")].reverse())if(!n.textContent)n.remove();
+ commitMark(field,range,selection)
+}
+function commitMark(field,range,selection){
+ selection.removeAllRanges();selection.addRange(range);
+ savedRange=range.cloneRange();editing=true;
+ field.dispatchEvent(new Event("input",{bubbles:true}));editing=false;refreshFormats();scheduleTools()
+}
+function setupParts(){
+ partButton=action(editorStrip,[["path",{d:partIcons.suffix}]],"Части слова",showParts,"partButton");
+ partButton.title="Выделите буквы и выберите знак разбора";
+ partButton.setAttribute("aria-expanded","false");
+ el(partMenu,"partHint","Выделите буквы в слове");
+ for(const [part,name] of Object.entries({...partNames,stress:"Ударение",remove:"Снять разметку"})){
+ const item=action(partMenu,[["path",{d:partIcons[part]}]],name,()=>markLetters(part));
+ item.dataset.kind=part;if(part==="stress")item.title="Выделите гласную, чтобы поставить или снять ударение"
+ }
+ partMenu.onmousedown=e=>e.preventDefault();
+ document.addEventListener("pointerdown",e=>{if(!partMenu.contains(e.target)&&!partButton.contains(e.target))hideParts()},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!partMenu.hidden){e.stopImmediatePropagation();hideParts()}},true);
+ editorStrip.addEventListener("scroll",hideParts);window.addEventListener("resize",hideParts);
+}
+function schoolInput(b,section){
+ if(!templates.has(b.t))return;
+ const type=templates.get(b.t).type;
+ if(!["bits","fractions","scale","spelling","compareSpelling"].includes(type))return;
+ const temp=document.createElement("div");temp.innerHTML=renderBlock(b,true);
+ for(const cls of [".bit",".scalePoint",".wordGroup"]){
+ const fresh=temp.querySelectorAll(cls);
+ section.querySelectorAll(cls).forEach((el,i)=>{if(fresh[i]){el.className=fresh[i].className;el.style.cssText=fresh[i].style.cssText}})
+ }
+ for(const cls of [".fractionRow",".sumBits"]){
+ const fresh=temp.querySelectorAll(cls);
+ section.querySelectorAll(cls).forEach((el,i)=>{if(fresh[i]){if(cls===".sumBits")el.textContent=fresh[i].textContent;else el.lastElementChild.replaceWith(fresh[i].lastElementChild)}})
+ }
+}
+function schoolNewPair(t){
+ const type=templates.get(t)?.type;
+ if(type==="spelling"||type==="compareSpelling")return ["…",""];
+ if(type==="fractions")return ["1","2"];
+ if(type==="axis")return ["0",""];
+ if(type==="bits")return ["1","0"];
+ if(type==="truth")return ["0 0","0"];
+ return ["Новый пункт",[49,50].includes(t)?"10":[63,64].includes(t)?"":"Описание"]
+}
+
 function initRich(){
+ setupParts();
  const tool=(title,label,cmd,value)=>{
  const b=btn(editorStrip,null,title,()=>formatText(cmd,value));
  b.innerHTML=label;b.dataset.command=cmd;return b
@@ -3155,7 +3511,7 @@ function initRich(){
  editorStrip.onmousedown=e=>{if(e.target.closest("button"))e.preventDefault()};
  document.addEventListener("selectionchange",()=>{if(textNode&&document.activeElement===textNode)refreshFormats()});
  document.addEventListener("pointerdown",e=>{
- if(textNode&&!editorStrip.contains(e.target)&&!textNode.contains(e.target))endText()
+ if(textNode&&!editorStrip.contains(e.target)&&!partMenu.contains(e.target)&&!textNode.contains(e.target))endText()
  },true);
  editorStrip.addEventListener("focusout",()=>setTimeout(()=>{if(!editorStrip.contains(document.activeElement)&&document.activeElement!==textNode)endText()},40));
  paper.addEventListener("paste",e=>{
@@ -3291,7 +3647,7 @@ function toolbar(){
  if(current().inkPath){}else if(current().t===101)action(bar,"grid-2x2","Фигура",()=>library(true));else if(current().t!==66)action(bar,"pencil",current().rows?"Данные":"Текст",()=>settings(false));
  if(current().rows)btn(bar,"list-plus","Добавить строку",()=>{
  const b=current(),i=b.rows.length;
- change(()=>b.rows.push(["Новый пункт",[49,50].includes(b.t)?"10":[63,64].includes(b.t)?"":"Описание"]),false);
+ change(()=>b.rows.push(schoolNewPair(b.t)),false);
  const target=paper.children[x].querySelector('[data-k="'+i+'.0"]');
  if(target){target.focus();window.getSelection().selectAllChildren(target);target.scrollIntoView({block:"nearest"})}
  });
@@ -3362,7 +3718,7 @@ paper.oninput=e=>{
  if(key.includes(".")){
  const [i,j]=key.split(".");b.rows[i][j]=value;
  }else b[key]=value;
- structure();if(!x)tabs();save();
+ schoolInput(b,target.closest("section"));structure();if(!x)tabs();save();
 };
 paper.addEventListener("focusout",e=>{
  if(editorStrip.contains(e.relatedTarget))return;
@@ -3510,17 +3866,38 @@ function settings(design){
  const colors=el(d,"line");
  for(const [k,l] of [["fg","Текст"],["accent","Акцент"],["bg","Фон"]])edit(colors,l,b,k,"color");
  for(const [k,l,min,max] of [...(m.free&&t!==53?[["angle","Поворот, °",-180,180]]:[]),...(t!==53?[["space","Минимальная высота",0,65]]:[]),["size","Заголовок",2,9],["zoom","Размер текста, %",70,160],["pad","Отступы",0,160],["radius","Скругление",0,60],["cols","Столбцы",1,4]]){
- if(k==="cols"&&![51,52,65,68].includes(t))continue;
+ if(k==="cols"&&![51,52,65,68].includes(t)&&!["cards","wordGrid","elements","compare"].includes(templates.get(t)?.type))continue;
  const control=edit(d,l,b,k,"range");Object.assign(control,{min,max,step:k==="size"?.1:1,value:b[k]});
  if(k==="space")control.addEventListener("input",()=>b.fixedH=0);const span=control.previousElementSibling;
  const show=()=>span.textContent=l+" · "+control.value;control.addEventListener("input",show);show();
  }
  }else{
- for(const [k,l] of Object.entries(labels))if(k in b&&k!=="brand"&&!(t===53&&m.land&&k!=="title"))edit(d,l,b,k,["body","topic","code","edges"].includes(k)?"area":"text");
+ const kind=templates.get(t)?.type;
+ if(templates.get(t)?.subject==="Русский язык")el(d,"subjectHelp","Выделите буквы прямо на доске и нажмите «Части слова» на панели текста. При правке через форму разметка изменённого поля сбросится.");
+ const names={...labels};
+ if(kind==="spelling"||kind==="compareSpelling"){
+ names.root="Общая часть";
+ d.querySelector(".subjectHelp").textContent="Крупные буквы повторяются в каждой строке. Впишите части слова слева и справа от них. Ненужную сторону можно оставить пустой."
+ }
+ if(kind==="truth")names.root="Логическая операция";
+ if(kind==="compareSpelling"){
+ const split=edit(d,"Число строк в первой группе",b,"cutAt","number");split.min=1;split.step=1;split.required=true
+ }
+ for(const [k,l] of Object.entries(names))if(k in b&&k!=="brand"&&!(t===53&&m.land&&k!=="title"))edit(d,l,b,k,["body","topic","code","edges"].includes(k)?"area":"text");
  if(b.direction)edit(d,"Направление",b,"direction","select",[["yes","Со стрелками"],["no","Без стрелок"]]);
  if(b.line)edit(d,"Линии",b,"line","select",[["dots","Пунктир"],["solid","Сплошные"]]);
  if(b.rows){
  const rows=el(d,"");
+ const original=new Map(b.rows.map((v,i)=>[v,i]));
+ b.remapRows=()=>{
+ const rich={};for(const [k,val] of Object.entries(b.rich||{}))if(!k.includes("."))rich[k]=val;
+ b.rows.forEach((v,i)=>v.forEach((text,j)=>{
+ const from=original.get(v),entry=b.rich?.[from+"."+j];
+ if(entry&&entry.plain===text)rich[i+"."+j]=entry
+ }));
+ b.rich=rich;delete b.remapRows;
+ if(kind==="compareSpelling")b.cutAt=clamp(b.cutAt,1,Math.max(1,b.rows.length-1))
+ };
  function refresh(){
  rows.replaceChildren();
  b.rows.forEach((pair,i)=>{
@@ -3534,12 +3911,12 @@ function settings(design){
  });
  }
  refresh();
- action(d,"plus","Добавить строку",()=>{b.rows.push(["Новый пункт",[49,50].includes(t)?"10":[63,64].includes(t)?"":"Описание"]);refresh();rows.lastChild.querySelector("input").select()},"soft");
+ action(d,"plus","Добавить строку",()=>{b.rows.push(schoolNewPair(t));refresh();rows.lastChild.querySelector("input").select()},"soft");
  }
  }
  const done=action(d,"check","Применить",()=>{
  if(d.querySelector(":invalid")){d.querySelector(":invalid").reportValidity();return}
- modal.close();change(()=>m.blocks[x]=b,false);
+ b.remapRows?.();modal.close();change(()=>m.blocks[x]=b,false);
  },"primary");
  done.style.cssText="position:sticky;bottom:0";
 }
@@ -3557,18 +3934,34 @@ function rememberType(t){
  recentTypes=[t,...recentTypes.filter(k=>k!==t)].slice(0,9);
  try{localStorage.setItem("adeleRecent8",JSON.stringify(recentTypes))}catch{}
 }
-function catalog(pos,initial="Все"){
+function catalog(pos,initial="Все",queryText=""){
  const d=dialog("Библиотека блоков","blockCatalog","layout-template");
  const head=d.querySelector(".heading");
  const box=el(head,"findBlock",icon("search"));
  head.querySelector("button").before(box);
+ const subjectBox=el(null,"subjectFilter"+(subjectFilter?" isSet":""),icon("book-open")+'<span class="subjectText">'+c(subjectFilter||"Все предметы")+'</span>'+icon("chevron-down"),"label");
+ box.after(subjectBox);
+ const subjects=el(subjectBox,"","","select");
+ subjects.id="subjectChoice";subjects.ariaLabel="Выбор предмета";subjects.title="Выбор предмета";
+ subjects.add(new Option("Все предметы",""));
+ for(const name of school.keys())subjects.add(new Option(name,name));
+ subjects.value=subjectFilter;
+ subjects.onchange=()=>{
+ subjectFilter=subjects.value;
+ try{localStorage.setItem("adeleCanvasSubject",subjectFilter)}catch{notice("Браузер не разрешил запомнить предмет.")}
+ observer.disconnect();catalog(pos,"Все",search.value)
+ };
  const search=el(box,"","","input");
- search.type="search";search.placeholder="Поиск по всем блокам";search.ariaLabel="Поиск блока";
+ search.value=queryText;search.type="search";search.placeholder=subjectFilter?"Поиск блоков":"Поиск по всем блокам";search.ariaLabel="Поиск блока";
  const body=el(d,"catalogBody"),filters=el(body,"blockFilters"),list=el(body,"blockResults");
- const all=groups8.flatMap(g=>g[2]);
- const special=[["Все","grid-2x2",all],["Избранное","star",favorites],["Недавние","clock",recentTypes]];
- const categories=[...special,...groups8,["Новые","sparkles",newTypes.map((_,i)=>85+i)]];
- let category=initial;
+ const chosenSubject=school.get(subjectFilter);
+ const subjectsHere=chosenSubject?[chosenSubject]:[...school.values()];
+ const available=chosenSubject?[chosenSubject,...groups8]:[...groups8,...subjectsHere];
+ const all=available.flatMap(g=>g[2]);
+ const news=subjectsHere.flatMap(g=>g[2]);
+ const special=[["Все","grid-2x2",all],["Избранное","star",favorites],["Недавние","clock",recentTypes.filter(t=>all.includes(t))]];
+ const categories=[...special,...(chosenSubject?[chosenSubject]:[]),...groups8,["Новые","sparkles",news],...(chosenSubject?[]:subjectsHere)];
+ let category=initial==="Все"&&chosenSubject?subjectFilter:initial;
  const options=el(filters,"","","select");options.ariaLabel="Категория блоков";
  const buttons=[];
  function choose(name){category=name;search.value="";filter();list.scrollTop=0}
@@ -3576,6 +3969,7 @@ function catalog(pos,initial="Все"){
  const option=new Option(name+" · "+types.length,name);options.add(option);
  if(name==="Основные"||name==="Новые")el(filters,"rule");
  const button=action(filters,ico,name==="Все"?"Все блоки":name,()=>choose(name));
+ if(school.has(name))button.classList.add("subjectOnly");
  const badge=el(button,"amount",String(types.length),"small");
  buttons.push({button,badge,name,types,option});
  }
@@ -3609,9 +4003,13 @@ function catalog(pos,initial="Все"){
  if(query&&favorites.some(f=>f.label&&normalize(f.label).includes(query))){
  el(list,"groupTitle","Мои блоки","h3");showFavorites(list,search.value,pos,()=>filter(true));
  }
- const sections=selected==="Все"?groups8:categories.filter(g=>g[0]===selected);
+ const sections=selected==="Все"?available:categories.filter(g=>g[0]===selected);
  for(const [group,ico,types] of sections){
- const ids=types.filter(t=>query.split(/\s+/).every(word=>normalize(P[t][0]+" "+group+" "+(keywords[t]||"")).includes(word)));
+ const ids=types.filter(t=>{
+ const meta=templates.get(t);
+ const extra=meta?[P[t][2].title,P[t][2].body,_e[t]?.[2],["morph","wordGrid","numbered"].includes(meta.type)?"приставка корень суффикс окончание основа разбор морфемы":"",meta.type==="spelling"?"общая буква суффикс":"",meta.type==="compareSpelling"?"общая буква сочетание сн":"",meta.type==="fractions"?"дробь числитель знаменатель":""].join(" "):"";
+ return query.split(/\s+/).every(word=>normalize(P[t][0]+" "+group+" "+(keywords[t]||"")+" "+extra).includes(word))
+ });
  if(!ids.length)continue;
  el(list,"groupTitle",c(group)+"<small>"+ids.length+"</small>","h3");
  const grid=el(list,"tiles");
@@ -3626,7 +4024,10 @@ function catalog(pos,initial="Все"){
  const thumb=el(null,"thumb",'<div class="site">'+(t===62?'<div style="color:#55749d;padding:60px">'+icon("image").replace('class="ic"','style="width:220px;height:220px;stroke:currentColor;fill:none;stroke-width:1.4"')+'</div>':renderBlock(sample))+'</div>');thumb.inert=true;item.prepend(thumb);
  }
  }
- if(!list.children.length)el(list,"emptyLibrary",selected==="Недавние"?"Здесь появятся последние девять использованных блоков.":"Ничего не найдено. Попробуйте другое название.");
+ if(!list.children.length){
+ const msg=el(list,"emptyLibrary",selected==="Недавние"?"Здесь появятся последние девять использованных блоков.":"Ничего не найдено. Попробуйте другое название.");
+ if(subjectFilter&&query)action(msg,"search","Искать по всем предметам",()=>{subjects.value="";subjects.onchange()},"outline").style.margin="14px auto 0"
+ }
  }
  list.scrollTop=scroll;fit();
  }
@@ -3779,7 +4180,7 @@ action($("footer"),"file-plus","Новая доска",newBoard);
 action($("footer"),"settings","Параметры доски",project);
 action($("footer"),"circle-question-mark","Как редактировать",()=>{
  const d=dialog("Редактирование","","pencil");
- el(d,"","<p>Нажмите «+» возле названия для новой доски. Кнопка со слоями рядом открывает вкладки. V — выделение, H или пробел — перемещение, T — текст, N — стикер, P — перо, A — стрелка. Щёлкните по фону или названию доски, чтобы изменить её размер за квадратные ручки. Shift + 1 показывает выбранную доску, Shift + 2 — все доски вместе. Двойной щелчок по пустому месту создаёт текст. Двойной щелчок по вкладке меняет название. В меню «…» можно создать копию или вернуть закрытую вкладку.</p><p>В режиме «Свободно» тяните за любую часть блока. Щелчок по тексту включает ввод. Esc завершает редактирование. Зажмите Shift и выберите блоки или обведите их рамкой на свободном месте. Ctrl+G объединяет, Ctrl+Shift+G разделяет. Зажмите Alt до начала перетаскивания, чтобы создать копию. Нажмите Alt во время перемещения, чтобы отключить привязку. Правая кнопка мыши открывает действия со слоем. Вращайте колесо для изменения масштаба. Зажмите его и потяните в любом направлении, чтобы переместить холст. Shift + колесо прокручивает по горизонтали.</p><p>Тяните за углы для изменения размера и за круглую ручку для поворота. Двойной щелчок по ней сбрасывает угол. Используйте стрелки для точного перемещения, Shift увеличивает шаг. Кнопка сетки включает привязку. Шапка остаётся на месте.</p><p>Для переноса между досками используйте Ctrl+C и Ctrl+V вне текстовых полей или кнопку со слоями в нижней панели.</p><p>Нажмите на текст на доске и начните печатать. Заголовок, подписи и отдельные числа меняются прямо на странице.</p><p>Щёлкните по тексту и выделите слова. На верхней панели можно выбрать шрифт, размер, цвет и начертание. Без выделения эти настройки применяются ко всему полю. Esc завершает редактирование.</p><p>Чтобы добавить строку или настроить связи, выберите блок и нажмите «Данные». «Текст» позволяет вернуть очищенные поля.</p><p>Перетаскивайте блоки в структуре слева. В режиме «Свободно» верхний слой в списке находится на переднем плане. Нажмите на замок возле названия, чтобы закрепить объект. Шапка остаётся на заднем плане. Отмена действия — Ctrl+Z, скачивание .holst — Ctrl+S. Для редактирования изображения нажмите на него. Чтобы растянуть блок, потяните за боковую ручку или используйте ползунок «Ширина». Двойной щелчок по ручке растянет блок на всю доску. Кнопка «+ Блок» в нижней панели вставляет следующий.</p>");
+ el(d,"","<p>Нажмите «+» возле названия для новой доски. Кнопка со слоями рядом открывает вкладки. V — выделение, H или пробел — перемещение, T — текст, N — стикер, P — перо, A — стрелка. Щёлкните по фону или названию доски, чтобы изменить её размер за квадратные ручки. Shift + 1 показывает выбранную доску, Shift + 2 — все доски вместе. Двойной щелчок по пустому месту создаёт текст. Двойной щелчок по вкладке меняет название. В меню «…» можно создать копию или вернуть закрытую вкладку.</p><p>В режиме «Свободно» тяните за любую часть блока. Щелчок по тексту включает ввод. Esc завершает редактирование. Зажмите Shift и выберите блоки или обведите их рамкой на свободном месте. Ctrl+G объединяет, Ctrl+Shift+G разделяет. Зажмите Alt до начала перетаскивания, чтобы создать копию. Нажмите Alt во время перемещения, чтобы отключить привязку. Правая кнопка мыши открывает действия со слоем. Вращайте колесо для изменения масштаба. Зажмите его и потяните в любом направлении, чтобы переместить холст. Shift + колесо прокручивает по горизонтали.</p><p>Тяните за углы для изменения размера и за круглую ручку для поворота. Двойной щелчок по ней сбрасывает угол. Используйте стрелки для точного перемещения, Shift увеличивает шаг. Кнопка сетки включает привязку. Шапка остаётся на месте.</p><p>Для переноса между досками используйте Ctrl+C и Ctrl+V вне текстовых полей или кнопку со слоями в нижней панели.</p><p>Нажмите на текст на доске и начните печатать. Заголовок, подписи и отдельные числа меняются прямо на странице.</p><p>В библиотеке рядом с поиском выберите предмет. Для разбора по составу выделите буквы в слове и нажмите «Части слова». Выберите знак или снимите разметку. Выделите гласную и нажмите «Ударение». Повторное нажатие снимет ударение. Данные в блоках можно менять прямо на доске.</p><p>Щёлкните по тексту и выделите слова. На верхней панели можно выбрать шрифт, размер, цвет и начертание. Без выделения эти настройки применяются ко всему полю. Esc завершает редактирование.</p><p>Чтобы добавить строку или настроить связи, выберите блок и нажмите «Данные». «Текст» позволяет вернуть очищенные поля.</p><p>Перетаскивайте блоки в структуре слева. В режиме «Свободно» верхний слой в списке находится на переднем плане. Нажмите на замок возле названия, чтобы закрепить объект. Шапка остаётся на заднем плане. Отмена действия — Ctrl+Z, скачивание .holst — Ctrl+S. Для редактирования изображения нажмите на него. Чтобы растянуть блок, потяните за боковую ручку или используйте ползунок «Ширина». Двойной щелчок по ручке растянет блок на всю доску. Кнопка «+ Блок» в нижней панели вставляет следующий.</p>");
 });
 const z=$("#zoomTools");
 function resize(n){
